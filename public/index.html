@@ -94,11 +94,8 @@
         </button>
       </nav>
 
-      <div class="sidebar-footer"><div class="user-card-meta">
-            <strong id="sidebar-user-name">Chưa đăng nhập</strong>
-            <span id="sidebar-user-dept">Bấm để đăng nhập</span>
-          </div>
-        </div>
+      <div class="sidebar-footer">
+        
       </div>
     </aside>
 
@@ -166,6 +163,11 @@
                 <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M15.7 4.3l-1.4 1.4M5.7 14.3l-1.4 1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
               </svg>
             </button>
+
+            
+
+            
+          </div>
         </div>
       </header>
 
@@ -186,11 +188,11 @@
               <div class="hero-content">
                 <h1 data-i18n="homeHeroTitle">Nền Tảng Thi &amp; Đánh Giá Năng Lực Thanh Tra Hàn Quốc Tế</h1>
                 <p class="hero-lead" data-i18n="homeHeroLead">
-                  Đăng nhập bằng tài khoản cá nhân (không yêu cầu CCCD) để chọn chương trình thi AWS CWI, CSWIP 3.1, CSWIP 3.2, API, IWI hoặc ASME &amp; NDT và theo dõi Dashboard phân tích năng lực.
+                  Chọn chương trình thi trực tiếp AWS CWI, CSWIP 3.1, CSWIP 3.2, API, IWI hoặc ASME &amp; NDT và theo dõi Dashboard phân tích năng lực.
                 </p>
                 <div class="hero-actions">
                   <button type="button" id="btn-home-primary-cta" class="btn btn-primary">
-                    Đăng nhập để chọn phần thi →
+                    Chọn phần thi →
                   </button>
                   <button type="button" id="btn-home-docs" class="btn btn-glass" data-i18n="homeDocsBtn">Mở Thư viện Tài liệu (12 PDF)</button>
                 </div>
@@ -227,7 +229,7 @@
                 <div>
                   <p class="eyebrow" data-i18n="homeCatalogEyebrow">CHỌN LỘ TRÌNH CHỨNG CHỈ KỸ THUẬT</p>
                   <h2 data-i18n="homeCatalogHeading">Các Chương Trình Kiểm Tra Năng Lực Hiện Có</h2>
-                  <p class="muted" data-i18n="homeCatalogLead">Nhấn vào bất kỳ thẻ chứng chỉ nào bên dưới để đăng nhập (hoặc vào thẳng phòng thi nếu đã đăng nhập) và chọn phần thi.</p>
+                  <p class="muted" data-i18n="homeCatalogLead">Nhấn vào bất kỳ thẻ chứng chỉ nào bên dưới để chọn phần thi.</p>
                 </div>
               </div>
               <div id="home-programs-grid" class="programs-catalog-grid"></div>
@@ -238,6 +240,9 @@
         <!-- ==================== PANEL 1: SELECT PROGRAM & EXAM CENTER ==================== -->
         <section id="panel-exam" role="tabpanel" aria-labelledby="tab-exam" hidden>
           <div id="exam-lobby" class="space-y-4">
+            <!-- Auth Notice Banner when not signed in -->
+            
+
             <!-- Clean Track Selector & Flexible Exam Options Bar -->
             <div class="glass-card lobby-workbench">
               <div class="lobby-track-head">
@@ -331,12 +336,18 @@
                 <button type="button" id="btn-open-calc" class="btn btn-secondary" data-i18n="btnCalc">Máy tính Prometric</button>
                 <button type="button" id="btn-open-bos" class="btn btn-secondary" hidden data-i18n="btnBos">Sổ tay BOS 2017</button>
                 <button type="button" id="btn-open-api" class="btn btn-secondary" hidden data-i18n="btnApi">API 1104 Bookmarks (No Ctrl+F)</button>
+                
+                
+                
+                
                 <div class="timer-box" aria-live="off">
                   <span class="timer-label" data-i18n="timerRemaining">Còn lại</span>
                   <time id="exam-timer" class="timer-clock tabular">120:00</time>
                 </div>
               </div>
             </div>
+
+            
             <div class="exam-workspace">
               <div class="glass-card question-stage">
                 <div class="q-meta-row">
@@ -370,7 +381,9 @@
               </div>
 
               <aside class="glass-card q-palette-card" aria-label="Bảng điều hướng câu hỏi và giám sát">
+                
 
+                <div class="palette-head">
                   <h3 data-i18n="paletteHeading">Bảng câu hỏi</h3>
                   <span id="palette-answered-count" class="tabular muted">0/0</span>
                 </div>
@@ -404,6 +417,9 @@
               <button type="button" id="btn-back-lobby" class="btn btn-secondary" data-i18n="btnBackLobby">← Quay lại chọn phần thi</button>
               <button type="button" id="btn-go-dashboard-after-submit" class="btn btn-glass" data-i18n="btnViewDash">Xem Dashboard Năng lực</button>
             </div>
+
+            
+
             <div class="glass-card">
               <h3 data-i18n="resTopicHeading">Đánh giá &amp; Phân tích theo chuyên đề</h3>
               <p id="result-eval-summary" class="muted"></p>
@@ -584,7 +600,7 @@
                 <div>
                   <h2 id="cert-empty-heading">Tiến Độ Cấp Chứng Nhận</h2>
                   <p id="cert-empty-reason" class="muted">
-                    Đăng nhập và hoàn thành đủ các phần thi của chương trình đang chọn để ký số và in chứng nhận.
+                    Hoàn thành đủ các phần thi của chương trình đang chọn để ký số và in chứng nhận.
                   </p>
                 </div>
               </div>
@@ -946,6 +962,7 @@
 
   <!-- ==================== MODALS (<dialog>) ==================== -->
   <!-- 0. Login / Create Account Dialog (Zero CCCD) -->
+  
 
   <!-- 1. Prometric Calculator Dialog -->
   <dialog id="calc-dialog" closedby="any" aria-labelledby="calc-title">
@@ -1024,6 +1041,10 @@
     </div>
     <div id="attempt-eval-body" class="attempt-eval-body"></div>
   </dialog>
+
+  
+
+  
 
   <script type="module" src="/app.mjs"></script>
 </body>
