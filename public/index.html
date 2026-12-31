@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <title>zQC — Cổng Thi &amp; Cấp Chứng Chỉ Thanh Tra Hàn Quốc Tế (AWS CWI, CSWIP, API, IWI, ASME)</title>
+  <meta name="description" content="Hệ thống khảo thí, đánh giá năng lực và cấp chứng nhận thanh tra hàn quốc tế zQC: AWS CWI, CSWIP 3.1, CSWIP 3.2, API 510/570/1104, IWI và ASME/NDT." />
+  <link rel="preload" as="image" href="/images/generated/hero-cwi-inspection.jpg" fetchpriority="high" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&family=JetBrains+Mono:wght@500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500;1,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden">Chuyển đến nội dung chính</a>
+
+  <!-- Centralized Live Region -->
+  <div id="live-announcer" aria-live="polite" class="visually-hidden"></div>
+  <div id="alert-announcer" role="alert" class="visually-hidden"></div>
+
+  <!-- Atmospheric Precision Backdrop -->
+  <div class="ambient-canvas no-print" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ==================== FLOATING GLASSY SIDEBAR (V5 Inspired) ==================== -->
+    <aside id="app-sidebar" class="glass-sidebar no-print" aria-label="Điều hướng không gian làm việc">
+      <div class="sidebar-top">
+        <div class="sidebar-brand is-zqc-stack">
+          <span class="zqc-brand-badge" title="zQC — Welding Quality & Certification">
+            <img src="/images/zqc-logo.png" alt="zQC" width="128" height="46" class="sidebar-zqc-img" />
+          </span>
+          <div class="sidebar-brand-copy">
+            <span class="brand-sub" data-i18n="brandSub">CWI · CSWIP · API · IWI</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          id="btn-toggle-sidebar"
+          class="sidebar-collapse-btn"
+          aria-expanded="true"
+          aria-label="Thu gọn hoặc mở rộng thanh bên"
+          title="Thu gọn / Mở rộng sidebar"
+        >
+          <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+            <path d="M12.5 5L7.5 10L12.5 15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </button>
+      </div>
+
+      <button type="button" id="btn-quick-search" class="sidebar-search-trigger" aria-label="Tìm nhanh tài liệu và quy chuẩn">
+        <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+          <circle cx="9" cy="9" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+          <path d="M13.5 13.5L17 17" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+        </svg>
+        <span class="sidebar-label-text" data-i18n="quickSearch">Tìm tài liệu...</span>
+        <kbd class="kbd-chip">⌘K</kbd>
+      </button>
+
+      <nav class="sidebar-nav" aria-label="Menu chức năng chính">
+        <div class="sidebar-group-title" data-i18n="grpPortal">CỔNG CHÍNH</div>
+        <button type="button" class="sidebar-item active" data-jump-panel="panel-home" aria-current="page">
+          <svg class="nav-svg" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path d="M3 9.5L10 3.5L17 9.5V16.5H12.5V12H7.5V16.5H3V9.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+          </svg>
+          <span class="sidebar-label-text" data-i18n="navHome">Trang chủ</span>
+          <span class="nav-count tabular" data-i18n="navHomeCount">6 hệ</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-jump-panel="panel-exam">
+          <svg class="nav-svg" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <rect x="3" y="3" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.7" />
+            <path d="M6.5 8.5h7M6.5 12h4.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          <span class="sidebar-label-text" data-i18n="navExam">Chọn &amp; Thi</span>
+          <span class="nav-count tabular" id="sidebar-program-badge">AWS</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-jump-panel="panel-dashboard">
+          <svg class="nav-svg" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path d="M4 15V10M10 15V5M16 15V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span class="sidebar-label-text" data-i18n="navDashboard">Dashboard Năng lực</span>
+          <span class="nav-count tabular" id="sidebar-attempts-badge">0</span>
+        </button>
+
+        <button type="button" class="sidebar-item" data-jump-panel="panel-docs">
+          <svg class="nav-svg" viewBox="0 0 20 20" width="18" height="18" aria-hidden="true">
+            <path d="M5 3.5H12L15 6.5V16.5H5V3.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+            <path d="M8 9.5H12M8 12.5H12" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" />
+          </svg>
+          <span class="sidebar-label-text" data-i18n="navDocsSidebar">Thư viện Tài liệu</span>
+          <span class="nav-count tabular">12 PDF</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="sidebar-user-card" id="sidebar-user-card">
+          <div class="user-avatar-dot" aria-hidden="true">
+            <span class="online-indicator" id="sidebar-online-dot" hidden></span>
+            <span id="sidebar-avatar-initials">?</span>
+          </div>
+          <div class="user-card-meta">
+            <strong id="sidebar-user-name">Chưa đăng nhập</strong>
+            <span id="sidebar-user-dept">Bấm để đăng nhập</span>
+          </div>
+          <button type="button" id="btn-sidebar-auth" class="btn-sidebar-action" title="Đăng nhập / Đăng xuất">Vào</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- ==================== MAIN WORKSPACE ==================== -->
+    <div class="workspace-column">
+      <!-- Slim Sticky Swiss Context Header (Single-Nav: Breadcrumb on Desktop, Tabs on <=1080px) -->
+      <header class="site-header no-print">
+        <div class="header-liquid-bar">
+          <div class="header-breadcrumb" id="header-breadcrumb" aria-label="Vị trí hiện tại">
+            <span class="breadcrumb-root">zQC Portal</span>
+            <span class="breadcrumb-sep" aria-hidden="true">/</span>
+            <strong id="header-page-name" data-i18n="navHome">Trang chủ</strong>
+          </div>
+
+          <div class="mobile-brand-cluster">
+            <span class="zqc-brand-badge is-sm">
+              <img src="/images/zqc-logo.png" alt="zQC" width="80" height="29" class="mobile-zqc-img" />
+            </span>
+          </div>
+
+          <nav aria-label="Điều hướng phân hệ" class="main-nav">
+            <div role="tablist" aria-label="Phân hệ chức năng" class="nav-tablist liquid-capsule">
+              <button type="button" role="tab" id="tab-home" aria-selected="true" class="nav-tab" data-panel="panel-home">
+                <svg class="tab-fx-icon" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+                  <path d="M3 9.5L10 3.5L17 9.5V16.5H12.5V12H7.5V16.5H3V9.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                </svg>
+                <span data-i18n="navHome">Trang chủ</span>
+              </button>
+
+              <button type="button" role="tab" id="tab-exam" aria-selected="false" class="nav-tab" data-panel="panel-exam">
+                <svg class="tab-fx-icon" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+                  <rect x="3" y="3" width="14" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8" />
+                  <path d="M6.5 8.5h7M6.5 12h4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+                <span data-i18n="navExam">Chọn &amp; Thi</span>
+              </button>
+
+              <button type="button" role="tab" id="tab-dashboard" aria-selected="false" class="nav-tab" data-panel="panel-dashboard">
+                <svg class="tab-fx-icon" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+                  <path d="M4 15V10M10 15V5M16 15V8" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+                <span data-i18n="navDashboardTab">Dashboard</span>
+              </button>
+
+              <button type="button" role="tab" id="tab-docs" aria-selected="false" class="nav-tab" data-panel="panel-docs">
+                <svg class="tab-fx-icon" viewBox="0 0 20 20" width="15" height="15" aria-hidden="true">
+                  <path d="M5 3.5H12L15 6.5V16.5H5V3.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" />
+                  <path d="M8 9.5H12M8 12.5H12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" />
+                </svg>
+                <span data-i18n="navDocsTab">Tài liệu</span>
+              </button>
+            </div>
+          </nav>
+
+          <div class="header-actions-end">
+            <div class="lang-switch-pill" role="group" aria-label="Chọn ngôn ngữ (VI / EN / Song ngữ)">
+              <button type="button" class="lang-btn" data-lang="vi" aria-pressed="true" title="Tiếng Việt">VI</button>
+              <button type="button" class="lang-btn" data-lang="en" aria-pressed="false" title="English">EN</button>
+              <button type="button" class="lang-btn" data-lang="bi" aria-pressed="false" title="Song ngữ Anh–Việt">VI/EN</button>
+            </div>
+
+            <button type="button" id="btn-header-theme" class="btn-icon-glass" aria-label="Đổi nền Sáng/Tối" title="Đổi nền Sáng / Tối">
+              <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true">
+                <circle cx="10" cy="10" r="4" fill="none" stroke="currentColor" stroke-width="1.7" />
+                <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M15.7 4.3l-1.4 1.4M5.7 14.3l-1.4 1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
+              </svg>
+            </button>
+
+            <button type="button" id="btn-header-login" class="btn btn-primary btn-sm-pill" data-i18n="headerLoginBtn">Đăng nhập</button>
+
+            <div class="header-user-cluster" id="header-user-cluster" hidden>
+              <div class="header-status active" id="header-candidate-badge">
+                <span class="status-dot" aria-hidden="true"></span>
+                <span id="header-candidate-text">Thí sinh</span>
+              </div>
+              <button type="button" id="btn-header-logout" class="btn btn-ghost btn-sm-pill" title="Đăng xuất" data-i18n="headerLogoutBtn">Thoát</button>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <main id="main-content" tabindex="-1" class="main-shell">
+        <!-- ==================== PANEL 0: PUBLIC HOME LANDING ==================== -->
+        <section id="panel-home" role="tabpanel" aria-labelledby="tab-home" tabindex="0">
+          <div class="space-y-4">
+            <div class="hero-card glass-hero">
+              <img
+                src="/images/generated/hero-cwi-inspection.jpg"
+                alt="Mẫu hàn ống kiểm tra kỹ thuật cùng thước đo mối hàn và thước kẹp"
+                width="1280"
+                height="720"
+                fetchpriority="high"
+                class="hero-media"
+              />
+              <div class="hero-scrim" aria-hidden="true"></div>
+              <div class="hero-content">
+                <h1 data-i18n="homeHeroTitle">Nền Tảng Thi &amp; Đánh Giá Năng Lực Thanh Tra Hàn Quốc Tế</h1>
+                <p class="hero-lead" data-i18n="homeHeroLead">
+                  Đăng nhập bằng tài khoản cá nhân (không yêu cầu CCCD) để chọn chương trình thi AWS CWI, CSWIP 3.1, CSWIP 3.2, API, IWI hoặc ASME &amp; NDT và theo dõi Dashboard phân tích năng lực.
+                </p>
+                <div class="hero-actions">
+                  <button type="button" id="btn-home-primary-cta" class="btn btn-primary">
+                    Đăng nhập để chọn phần thi →
+                  </button>
+                  <button type="button" id="btn-home-docs" class="btn btn-glass" data-i18n="homeDocsBtn">Mở Thư viện Tài liệu (12 PDF)</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Platform Highlight Metrics -->
+            <div class="metrics-bento" aria-label="Tổng quan hệ thống đào tạo khảo thí">
+              <article class="glass-card kpi-card kpi-amber">
+                <span class="kpi-label" data-i18n="homeKpiTracksLabel">Hệ thống chứng chỉ</span>
+                <strong class="kpi-value tabular" data-i18n="homeKpiTracksVal">6 Chương trình</strong>
+                <span class="kpi-note" data-i18n="homeKpiTracksNote">AWS · CSWIP · API · IWI · ASME</span>
+              </article>
+              <article class="glass-card kpi-card">
+                <span class="kpi-label" data-i18n="homeKpiBankLabel">Ngân hàng câu hỏi</span>
+                <strong class="kpi-value tabular" id="home-total-q-kpi">115 Câu hỏi</strong>
+                <span class="kpi-note" data-i18n="homeKpiBankNote">Kèm giải thích &amp; trích dẫn điều khoản</span>
+              </article>
+              <article class="glass-card kpi-card">
+                <span class="kpi-label" data-i18n="homeKpiAnalyticsLabel">Đánh giá năng lực</span>
+                <strong class="kpi-value">BOK Analytics</strong>
+                <span class="kpi-note" data-i18n="homeKpiAnalyticsNote">Biểu đồ điểm mạnh / yếu theo chuyên đề</span>
+              </article>
+              <article class="glass-card kpi-card">
+                <span class="kpi-label" data-i18n="homeKpiDocsLabel">Tài liệu &amp; Công cụ</span>
+                <strong class="kpi-value tabular">12 PDF · Google Drive</strong>
+                <span class="kpi-note" data-i18n="homeKpiDocsNote">BOS 2017 · API 1104/510/580 · ISO 9712</span>
+              </article>
+            </div>
+
+            <!-- Featured Certifications Catalog Preview on Home -->
+            <div class="glass-card">
+              <div class="panel-head-inline">
+                <div>
+                  <p class="eyebrow" data-i18n="homeCatalogEyebrow">CHỌN LỘ TRÌNH CHỨNG CHỈ KỸ THUẬT</p>
+                  <h2 data-i18n="homeCatalogHeading">Các Chương Trình Kiểm Tra Năng Lực Hiện Có</h2>
+                  <p class="muted" data-i18n="homeCatalogLead">Nhấn vào bất kỳ thẻ chứng chỉ nào bên dưới để đăng nhập (hoặc vào thẳng phòng thi nếu đã đăng nhập) và chọn phần thi.</p>
+                </div>
+              </div>
+              <div id="home-programs-grid" class="programs-catalog-grid"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PANEL 1: SELECT PROGRAM & EXAM CENTER ==================== -->
+        <section id="panel-exam" role="tabpanel" aria-labelledby="tab-exam" hidden>
+          <div id="exam-lobby" class="space-y-4">
+            <!-- Auth Notice Banner when not signed in -->
+            <div id="exam-auth-banner" class="glass-card auth-gate-banner" hidden>
+              <div>
+                <p class="eyebrow" data-i18n="authGateEyebrow">YÊU CẦU ĐĂNG NHẬP ĐỂ BẮT ĐẦU LÀM BÀI</p>
+                <h2 data-i18n="authGateTitle">Đăng Nhập Tài Khoản Để Lưu Kết Quả &amp; Cấp Chứng Chỉ</h2>
+                <p class="muted" data-i18n="authGateDesc">Không yêu cầu CCCD hoặc giấy khám thị lực — chỉ cần tài khoản (hoặc dùng 1 chạm tài khoản Mẫu QA/QC) là có thể mở toàn bộ đề thi CSWIP, API, AWS CWI, IWI.</p>
+              </div>
+              <button type="button" id="btn-banner-login" class="btn btn-primary" data-i18n="authGateBtn">Đăng nhập / Tạo tài khoản</button>
+            </div>
+
+            <!-- Clean Track Selector & Flexible Exam Options Bar -->
+            <div class="glass-card lobby-workbench">
+              <div class="lobby-track-head">
+                <span class="eyebrow" data-i18n="step1Eyebrow">HỆ CHỨNG CHỈ KHẢO THÍ</span>
+                <span class="pill pill-accent" id="lobby-active-prog-pill">AWS CWI</span>
+              </div>
+              <div id="program-selector-grid" class="program-selector-grid" role="group" aria-label="Chọn chứng chỉ"></div>
+
+              <div class="lobby-options-bar">
+                <div class="lobby-track-meta">
+                  <div id="selected-prog-logos" class="prog-logos-row"></div>
+                  <div class="lobby-track-meta-copy">
+                    <div class="lobby-track-title-row">
+                      <h2 id="selected-prog-title">AWS CWI</h2>
+                    </div>
+                    <p id="selected-prog-codebook" class="muted"></p>
+                  </div>
+                </div>
+
+                <div class="lobby-options-controls">
+                  <div class="opt-group">
+                    <span class="opt-label" data-i18n="optModeLabel">Chế độ</span>
+                    <div class="seg-pills" role="radiogroup" aria-label="Chế độ làm bài">
+                      <label class="seg-pill">
+                        <input type="radio" name="examMode" value="INTERNAL" checked />
+                        <span data-i18n="modeShortInternal">Chuẩn Nội Bộ</span>
+                      </label>
+                      <label class="seg-pill">
+                        <input type="radio" name="examMode" value="PRACTICE" />
+                        <span data-i18n="modeShortPractice">Ôn + Đáp án</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="opt-group">
+                    <span class="opt-label" data-i18n="optLenLabel">Số câu</span>
+                    <div class="seg-pills" role="radiogroup" aria-label="Độ dài đề thi">
+                      <label class="seg-pill">
+                        <input type="radio" name="examLength" value="5" />
+                        <span data-i18n="lenQuick">Nhanh 5</span>
+                      </label>
+                      <label class="seg-pill">
+                        <input type="radio" name="examLength" value="10" />
+                        <span data-i18n="lenStd">10 câu</span>
+                      </label>
+                      <label class="seg-pill">
+                        <input type="radio" name="examLength" value="STANDARD" checked />
+                        <span data-i18n="lenStandard">Chuẩn phần</span>
+                      </label>
+                      <label class="seg-pill">
+                        <input type="radio" name="examLength" value="FULL" />
+                        <span data-i18n="lenFull">Full kho</span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="opt-group">
+                    <span class="opt-label" data-i18n="optFocusLabel">Chọn câu</span>
+                    <div class="seg-pills" role="radiogroup" aria-label="Trọng tâm chọn câu hỏi">
+                      <label class="seg-pill">
+                        <input type="radio" name="examFocus" value="RANDOM" checked />
+                        <span data-i18n="focusRandom">Ngẫu nhiên</span>
+                      </label>
+                      <label class="seg-pill">
+                        <input type="radio" name="examFocus" value="WEAKEST" />
+                        <span data-i18n="focusWeakest">Điểm yếu</span>
+                      </label>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div id="exam-lobby-alert" class="inline-alert" hidden role="alert"></div>
+
+            <!-- Dynamic Parts + Combined Full-Track Grid -->
+            <div id="exam-cards-section" class="exam-cards-grid"></div>
+          </div>
+
+          <!-- Active Exam Runner -->
+          <div id="exam-runner" hidden>
+            <div class="exam-topbar glass-card">
+              <div class="exam-topbar-left">
+                <span class="pill pill-accent" id="runner-part-badge">PART A</span>
+                <div>
+                  <h2 id="runner-title" class="runner-title"></h2>
+                  <span id="runner-rule-note" class="muted"></span>
+                </div>
+              </div>
+              <div class="exam-topbar-tools">
+                <button type="button" id="btn-open-calc" class="btn btn-secondary" data-i18n="btnCalc">Máy tính Prometric</button>
+                <button type="button" id="btn-open-bos" class="btn btn-secondary" hidden data-i18n="btnBos">Sổ tay BOS 2017</button>
+                <button type="button" id="btn-open-api" class="btn btn-secondary" hidden data-i18n="btnApi">API 1104 Bookmarks (No Ctrl+F)</button>
+                <div id="exam-camera-status" class="exam-camera-status" role="status">Camera chưa khởi động</div>
+                <span id="exam-warning-pill" class="exam-warning-pill tabular" aria-live="polite">Cảnh báo: 0</span>
+                <button type="button" id="btn-open-exam-monitor" class="btn btn-secondary btn-sm-pill">Giám sát thi</button>
+                <button type="button" id="btn-recover-camera" class="btn btn-accent btn-sm-pill" hidden>Bật lại camera</button>
+                <div class="timer-box" aria-live="off">
+                  <span class="timer-label" data-i18n="timerRemaining">Còn lại</span>
+                  <time id="exam-timer" class="timer-clock tabular">120:00</time>
+                </div>
+              </div>
+            </div>
+
+            <div id="exam-attention-lock" class="inline-alert exam-attention-lock" hidden role="alert">
+              <div class="attention-lock-copy">
+                <strong id="exam-attention-title">Bài thi đang tạm dừng — Hệ thống giám sát</strong>
+                <span id="exam-attention-message"></span>
+              </div>
+              <div class="attention-lock-actions">
+                <button type="button" id="btn-attention-camera" class="btn btn-accent" hidden>Bật lại camera</button>
+                <button type="button" id="btn-attention-resume" class="btn btn-primary">Quay lại và tiếp tục</button>
+              </div>
+            </div>
+            <div class="exam-workspace">
+              <div class="glass-card question-stage">
+                <div class="q-meta-row">
+                  <span id="q-counter" class="mono-id tabular">Câu 1 / 20</span>
+                  <span id="q-topic-tag" class="pill"></span>
+                  <label id="instant-check-wrap" class="instant-toggle" hidden>
+                    <input type="checkbox" id="chk-instant-feedback" checked />
+                    <span data-i18n="instantFeedbackLabel">Hiện đáp án ngay</span>
+                  </label>
+                  <button type="button" id="btn-flag-q" class="btn-flag" aria-pressed="false" data-i18n="btnFlag">Đánh dấu xem lại</button>
+                </div>
+
+                <div id="q-diagram-slot" class="diagram-slot" hidden></div>
+
+                <div id="q-stem" class="q-stem"></div>
+
+                <fieldset class="q-options-fieldset">
+                  <legend class="visually-hidden">Các phương án trả lời</legend>
+                  <div id="q-options-list" class="q-options-list"></div>
+                </fieldset>
+
+                <div id="q-instant-feedback" class="instant-feedback-box" hidden aria-live="polite"></div>
+
+                <div class="q-nav-footer">
+                  <button type="button" id="btn-prev-q" class="btn btn-secondary" data-i18n="btnPrevQ">← Câu trước</button>
+                  <div class="q-nav-right">
+                    <button type="button" id="btn-next-q" class="btn btn-secondary" data-i18n="btnNextQ">Câu tiếp →</button>
+                    <button type="button" id="btn-finish-exam" class="btn btn-primary" data-i18n="btnSubmitExam">Nộp bài &amp; Chấm điểm</button>
+                  </div>
+                </div>
+              </div>
+
+              <aside class="glass-card q-palette-card" aria-label="Bảng điều hướng câu hỏi và giám sát">
+                <div id="exam-proctor-card" class="exam-proctor-card" aria-label="Camera giám sát trực tiếp">
+                  <div class="proctor-card-head">
+                    <span class="proctor-live-pill" id="proctor-live-pill">
+                      <span class="proctor-dot" aria-hidden="true"></span>
+                      <span id="proctor-live-label">GIÁM SÁT</span>
+                    </span>
+                    <span class="mono-id tabular proctor-warn-mini" id="proctor-warn-mini">0 cảnh báo</span>
+                  </div>
+                  <div class="proctor-video-wrap">
+                    <video id="exam-live-cam" autoplay muted playsinline aria-label="Camera giám sát trực tiếp trong phòng thi"></video>
+                    <div id="proctor-video-offline" class="proctor-video-offline" hidden>Camera ngắt kết nối</div>
+                  </div>
+                  <div class="proctor-mini-stats">
+                    <span>Rời tab: <strong id="proctor-tab-count" class="tabular">0</strong></span>
+                    <span>Ngắt cam: <strong id="proctor-cam-drops" class="tabular">0</strong></span>
+                    <span>Sao chép: <strong id="proctor-copy-count" class="tabular">0</strong></span>
+                  </div>
+                </div>
+
+                <div class="palette-head">
+                  <h3 data-i18n="paletteHeading">Bảng câu hỏi</h3>
+                  <span id="palette-answered-count" class="tabular muted">0/0</span>
+                </div>
+                <div id="q-palette-grid" class="q-palette-grid"></div>
+                <div class="palette-legend">
+                  <span><i class="swatch swatch-answered"></i> <span data-i18n="legAnswered">Đã chọn</span></span>
+                  <span><i class="swatch swatch-flagged"></i> <span data-i18n="legFlagged">Gắn cờ</span></span>
+                  <span><i class="swatch swatch-current"></i> <span data-i18n="legCurrent">Đang xem</span></span>
+                </div>
+                <button type="button" id="btn-abort-exam" class="btn btn-ghost" data-i18n="btnAbortExam">Thoát về chọn phần thi</button>
+              </aside>
+            </div>
+          </div>
+
+          <!-- Exam Result & Explanations -->
+          <div id="exam-result" hidden class="space-y-4">
+            <div class="glass-card result-hero">
+              <div>
+                <span id="result-status-pill" class="pill">KẾT QUẢ</span>
+                <h2 id="result-title">Kết quả phần thi</h2>
+                <p id="result-subtitle" class="muted"></p>
+              </div>
+              <div class="result-score-box">
+                <span class="result-pct tabular" id="result-pct">0%</span>
+                <span class="muted tabular" id="result-raw">0/0 câu đúng</span>
+              </div>
+            </div>
+
+            <div class="result-actions-bar">
+              <button type="button" id="btn-retake-same-part" class="btn btn-primary" data-i18n="btnRetakePart">Thi lại phần này (Xáo đề mới)</button>
+              <button type="button" id="btn-back-lobby" class="btn btn-secondary" data-i18n="btnBackLobby">← Quay lại chọn phần thi</button>
+              <button type="button" id="btn-go-dashboard-after-submit" class="btn btn-glass" data-i18n="btnViewDash">Xem Dashboard Năng lực</button>
+            </div>
+
+            <div id="result-proctor-card" class="glass-card result-proctor-card" hidden>
+              <div class="panel-head-inline">
+                <div>
+                  <h3>Báo Cáo Giám Sát Phiên Thi</h3>
+                  <p id="result-proctor-summary" class="muted"></p>
+                </div>
+                <span id="result-proctor-badge" class="pill pill-success">Hợp lệ</span>
+              </div>
+              <ol id="result-proctor-log" class="monitor-event-list"></ol>
+            </div>
+
+            <div class="glass-card">
+              <h3 data-i18n="resTopicHeading">Đánh giá &amp; Phân tích theo chuyên đề</h3>
+              <p id="result-eval-summary" class="muted"></p>
+              <div id="result-topic-bars" class="topic-bars"></div>
+            </div>
+
+            <div class="glass-card">
+              <h3 data-i18n="resReviewHeading">Giải thích chi tiết &amp; Trích dẫn quy chuẩn</h3>
+              <div id="result-review-list" class="review-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PANEL 2: PERFORMANCE & ANALYTICS DASHBOARD ==================== -->
+        <section id="panel-dashboard" role="tabpanel" aria-labelledby="tab-dashboard" hidden>
+          <div class="space-y-4">
+            <div class="glass-card dash-toolbar">
+              <div>
+                <p class="eyebrow" data-i18n="dashEyebrow">PHÂN TÍCH HIỆU SUẤT &amp; NĂNG LỰC ĐA CHƯƠNG TRÌNH</p>
+                <h2 data-i18n="dashHeading">Dashboard Lượt Test Bài &amp; Đánh Giá Năng Lực</h2>
+              </div>
+              <div class="dash-filters">
+                <label class="visually-hidden" for="dash-program-filter">Lọc theo chương trình</label>
+                <select id="dash-program-filter" class="glass-select">
+                  <option value="">Tất cả 6 chương trình</option>
+                </select>
+                <label class="visually-hidden" for="dash-scope-filter">Phạm vi thống kê</label>
+                <select id="dash-scope-filter" class="glass-select">
+                  <option value="ALL" data-i18n="dashScopeAll">Toàn bộ hệ thống</option>
+                  <option value="MINE" data-i18n="dashScopeMine">Chỉ bài của tôi</option>
+                </select>
+                <label class="visually-hidden" for="dash-part-filter">Lọc theo phần thi</label>
+                <select id="dash-part-filter" class="glass-select">
+                  <option value="" data-i18n="dashPartAll">Tất cả phần</option>
+                  <option value="A">Part A / Mod 1</option>
+                  <option value="B">Part B / Mod 2</option>
+                  <option value="C">Part C / API 1104</option>
+                </select>
+                <button type="button" id="btn-refresh-dashboard" class="btn btn-secondary" data-i18n="btnRefresh">Làm mới</button>
+              </div>
+            </div>
+
+            <!-- 4 KPI Bento Cards -->
+            <div class="metrics-bento">
+              <article class="glass-card kpi-card kpi-amber">
+                <span class="kpi-label" data-i18n="kpiTotalAttempts">Tổng lượt test bài</span>
+                <strong class="kpi-value tabular" id="kpi-total-attempts">0</strong>
+                <span class="kpi-note tabular" id="kpi-attempts-split">0 chuẩn · 0 ôn tập</span>
+              </article>
+              <article class="glass-card kpi-card">
+                <span class="kpi-label" data-i18n="kpiPassRate">Tỷ lệ đạt chuẩn</span>
+                <strong class="kpi-value tabular" id="kpi-pass-rate">0%</strong>
+                <span class="kpi-note tabular" id="kpi-pass-split">0 / 0 lượt đạt</span>
+              </article>
+              <article class="glass-card kpi-card">
+                <span class="kpi-label" data-i18n="kpiAvgScore">Điểm trung bình</span>
+                <strong class="kpi-value tabular" id="kpi-avg-score">0%</strong>
+                <span class="kpi-note tabular" id="kpi-avg-duration">TB thời gian: 0p</span>
+              </article>
+              <article class="glass-card kpi-card">
+                <span class="kpi-label" data-i18n="kpiCerts">Chứng nhận đã cấp</span>
+                <strong class="kpi-value tabular" id="kpi-total-certs">0</strong>
+                <span class="kpi-note tabular" id="kpi-certs-split">0 chính · 0 cơ bản</span>
+              </article>
+            </div>
+
+            <!-- Program Breakdown Chips -->
+            <div class="glass-card">
+              <div class="panel-head-inline">
+                <h3 data-i18n="dashProgHeading">Thống Kê Theo Từng Chương Trình (AWS CWI · CSWIP 3.1/3.2 · API · IWI · ASME)</h3>
+                <span class="pill pill-accent tabular" id="dash-participants-pill">0 thí sinh</span>
+              </div>
+              <div id="dash-program-breakdown" class="prog-breakdown-grid"></div>
+            </div>
+
+            <!-- Middle Bento Charts -->
+            <div class="bento-analytics-grid">
+              <article class="glass-card chart-panel">
+                <div class="panel-head-inline">
+                  <div>
+                    <h3 data-i18n="dashChartHeading">Biểu Đồ Điểm Trung Bình &amp; Đỉnh Theo Phần Thi</h3>
+                    <p class="muted" data-i18n="dashChartSub">Đường đứt nét cam đánh dấu mốc đạt 72%.</p>
+                  </div>
+                </div>
+                <div id="dash-part-chart" class="svg-chart-wrap" aria-label="Biểu đồ cột hiệu suất theo Part A, B, C"></div>
+                <dl id="dash-part-summary-dl" class="dash-part-metrics"></dl>
+              </article>
+
+              <article class="glass-card gauge-panel">
+                <h3 data-i18n="dashGaugeHeading">Mức Độ Sẵn Sàng &amp; Đánh Giá Tổng Hợp</h3>
+                <div id="dash-readiness-gauge" class="gauge-wrap" aria-label="Đồng hồ chỉ số sẵn sàng"></div>
+                <div class="eval-callout" id="dash-eval-callout">
+                  <strong id="dash-eval-grade">Chưa có dữ liệu bài thi</strong>
+                  <p id="dash-eval-recommendation" class="muted"></p>
+                </div>
+              </article>
+            </div>
+
+            <!-- Competency Matrix & Dept Stats -->
+            <div class="bento-competency-grid">
+              <article class="glass-card">
+                <div class="panel-head-inline">
+                  <div>
+                    <h3 data-i18n="dashMatrixHeading">Ma Trận Năng Lực Theo Chuyên Đề BOK</h3>
+                    <p class="muted" data-i18n="dashMatrixSub">Tổng hợp từ kết quả trả lời thực tế của các bài đã nộp.</p>
+                  </div>
+                  <div class="topic-filter-pills" id="dash-topic-tabs">
+                    <button type="button" class="mini-pill active" data-topic-part="ALL" data-i18n="dashPartAll">Tất cả</button>
+                    <button type="button" class="mini-pill" data-topic-part="A">Part A / Mod 1</button>
+                    <button type="button" class="mini-pill" data-topic-part="B">Part B / Mod 2</button>
+                    <button type="button" class="mini-pill" data-topic-part="C">Part C / API</button>
+                  </div>
+                </div>
+                <div class="sw-grid">
+                  <div class="sw-box sw-strength">
+                    <h4 data-i18n="dashStrengthsHeading">Điểm Mạnh (≥ 72%)</h4>
+                    <ul id="dash-strengths-list" class="sw-list"></ul>
+                  </div>
+                  <div class="sw-box sw-weak">
+                    <h4 data-i18n="dashWeakHeading">Cần Củng Cố (&lt; 72%)</h4>
+                    <ul id="dash-weaknesses-list" class="sw-list"></ul>
+                  </div>
+                </div>
+                <div id="dash-topic-matrix" class="topic-matrix"></div>
+              </article>
+
+              <article class="glass-card">
+                <h3 data-i18n="dashDeptHeading">Thống Kê Theo Bộ Phận / Đơn Vị</h3>
+                <p class="muted" data-i18n="dashDeptSub">Tỷ lệ đạt &amp; điểm trung bình theo đơn vị tham gia kiểm tra.</p>
+                <div id="dash-dept-list" class="dept-list"></div>
+              </article>
+            </div>
+
+            <!-- Recent Attempts Log -->
+            <article class="glass-card">
+              <div class="panel-head-inline">
+                <div>
+                  <h3 data-i18n="dashLogsHeading">Nhật Ký Các Lượt Test Bài &amp; Đánh Giá Chi Tiết</h3>
+                  <p class="muted" data-i18n="dashLogsSub">Nhấn Xem đánh giá để mở phân tích chuyên đề và từng câu trả lời của bài thi.</p>
+                </div>
+              </div>
+              <div tabindex="0" role="region" aria-labelledby="attempts-table-caption" class="table-wrapper">
+                <table id="attempts-table">
+                  <caption id="attempts-table-caption" data-i18n="dashLogsHeading">Lịch sử lượt làm bài gần đây</caption>
+                  <thead>
+                    <tr>
+                      <th scope="col" data-i18n="thCandidate">Thí sinh</th>
+                      <th scope="col" data-i18n="thProgram">Chương trình</th>
+                      <th scope="col" data-i18n="thPart">Phần thi</th>
+                      <th scope="col" data-i18n="thMode">Chế độ</th>
+                      <th scope="col" data-i18n="thScore">Điểm số</th>
+                      <th scope="col" data-i18n="thDuration">Thời gian</th>
+                      <th scope="col" data-i18n="thEval">Đánh giá</th>
+                      <th scope="col" data-i18n="thDetails">Chi tiết</th>
+                    </tr>
+                  </thead>
+                  <tbody id="attempts-tbody"></tbody>
+                </table>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <!-- ==================== PANEL 3: CERTIFICATE & PRINT ==================== -->
+        <section id="panel-certificate" role="tabpanel" aria-labelledby="tab-certificate" hidden>
+          <div class="space-y-4">
+            <!-- Switch Active Program Certificate -->
+            <div class="glass-card cert-prog-bar no-print">
+              <div>
+                <span class="kpi-label" data-i18n="certBarLabel">Xem / Phát hành chứng nhận cho chương trình</span>
+              </div>
+              <div id="cert-program-tabs" class="topic-filter-pills"></div>
+            </div>
+
+            <div id="cert-empty" class="glass-card empty-cert-card">
+              <div class="cert-empty-head">
+                <div id="cert-empty-prog-logos" class="prog-logos-row"></div>
+                <div>
+                  <h2 id="cert-empty-heading">Tiến Độ Cấp Chứng Nhận</h2>
+                  <p id="cert-empty-reason" class="muted">
+                    Đăng nhập và hoàn thành đủ các phần thi của chương trình đang chọn để ký số và in chứng nhận.
+                  </p>
+                </div>
+              </div>
+              <div id="cert-progress-pills" class="cert-parts-grid"></div>
+              <div class="hero-actions">
+                <button type="button" id="btn-cert-go-exam" class="btn btn-primary" data-i18n="btnCertGoExam">Đi tới Chọn &amp; Thi</button>
+                <button type="button" id="btn-cert-issue-now" class="btn btn-accent" hidden>Phát hành Chứng nhận ngay</button>
+                <button type="button" id="btn-cert-preview-sample" class="btn btn-secondary" data-i18n="btnCertPreview">Xem mẫu Bằng &amp; Thẻ</button>
+              </div>
+              <div id="cert-all-tracks-grid" class="cert-all-tracks-grid"></div>
+            </div>
+
+            <div id="cert-issued-view" hidden class="space-y-4">
+              <div class="cert-toolbar glass-card no-print">
+                <div class="cert-toolbar-info">
+                  <span class="pill pill-success" id="cert-toolbar-status">ACTIVE</span>
+                  <span class="mono-id tabular" id="cert-toolbar-number"></span>
+                </div>
+                <div class="cert-toolbar-btns">
+                  <button type="button" id="btn-cert-close-preview" class="btn btn-ghost" hidden data-i18n="btnCertClosePreview">← Quay lại Tiến độ</button>
+                  <button type="button" id="btn-copy-verify-link" class="btn btn-secondary" data-i18n="btnCopyVerify">Sao chép link tra cứu</button>
+                  <button type="button" id="btn-print-cert" class="btn btn-secondary" data-i18n="btnPrintCert">In trực tiếp</button>
+                  <button type="button" id="btn-download-cert-pdf" class="btn btn-primary" data-i18n="btnDownloadPdf">Tải PDF Bằng</button>
+                </div>
+              </div>
+
+              <!-- SHEET 1: zQC Luxury Architectural International Diploma (A4 Landscape 297x210) -->
+              <article class="certificate-sheet diploma-sheet" id="printable-certificate" data-cert-program="AWS_CWI" aria-label="Bằng chứng nhận thanh tra hàn chuẩn quốc tế zQC">
+                <div id="cert-frame-svg" class="diploma-frame-layer" aria-hidden="true"></div>
+
+                <div class="diploma-layout">
+                  <!-- LEFT LUXURY SECURITY PILLAR (ISO 17024 · Gold Foil Seal · Scannable QR) -->
+                  <aside class="diploma-pillar">
+                    <div class="diploma-pillar-top">
+                      <div id="cert-accred-mark" class="diploma-accred-mark" aria-hidden="true"></div>
+                      <span class="diploma-pillar-org" id="cert-accred-org">ANSI / AWS QC1</span>
+                      <span class="diploma-pillar-prog" id="cert-pillar-prog">AWS CWI</span>
+                    </div>
+
+                    <div id="cert-ef-crest" class="diploma-seal-wrap"></div>
+
+                    <div class="diploma-qr-block">
+                      <div id="cert-qr-svg" class="diploma-qr-box" aria-label="Mã QR xác thực chứng nhận"></div>
+                      <span class="diploma-qr-label" id="cert-qr-scan-lbl">SCAN TO VERIFY</span>
+                      <span class="diploma-hmac-mini mono-id" id="cert-sig-hash"></span>
+                    </div>
+                  </aside>
+
+                  <!-- RIGHT ARCHIVAL IVORY CANVAS (zQC Hero Logo · Editorial Typography · Dual Signatures) -->
+                  <div class="diploma-canvas">
+                    <header class="diploma-canvas-head">
+                      <div class="diploma-zqc-hero">
+                        <img src="/images/zqc-logo.png" alt="zQC — Welding Quality &amp; Certification" width="152" height="54" class="diploma-zqc-logo" />
+                        <span class="diploma-issuer-name" id="cert-org-sub">zQC · AMERICAN WELDING STANDARDS BOARD</span>
+                      </div>
+
+                      <div class="diploma-registry-meta">
+                        <span class="diploma-reg-label" id="cert-no-lbl">CERTIFICATE NO.</span>
+                        <strong class="diploma-reg-number mono-id tabular" id="cert-number-val"></strong>
+                        <span class="diploma-kicker" id="cert-kicker-tag">ISO/IEC 17024 · AWS QC1</span>
+                      </div>
+                    </header>
+
+                    <div class="diploma-body">
+                      <div class="diploma-title-banner">
+                        <span></span>
+                        <strong id="cert-title-banner">CERTIFICATE OF QUALIFICATION</strong>
+                        <span></span>
+                      </div>
+
+                      <p class="diploma-proclaim-top" id="cert-proclaim-top">This is to certify that</p>
+
+                      <h2 class="diploma-holder-name" id="cert-holder-name"></h2>
+
+                      <div class="diploma-holder-rule" aria-hidden="true">
+                        <span></span><i class="diploma-rule-diamond"></i><span></span>
+                      </div>
+
+                      <p class="diploma-holder-dept" id="cert-holder-dept"></p>
+
+                      <p class="diploma-statement" id="cert-statement-text"></p>
+
+                      <div class="diploma-designation-block">
+                        <h3 class="diploma-designation-title" id="cert-org-main">CERTIFIED WELDING INSPECTOR</h3>
+                        <p class="diploma-scope-line" id="cert-scope-line"></p>
+                      </div>
+
+                      <div class="diploma-ledger" id="cert-part-checks"></div>
+                    </div>
+
+                    <footer class="diploma-canvas-footer">
+                      <div class="diploma-signatories">
+                        <div class="diploma-sig-item">
+                          <div id="cert-sig-1-svg" class="diploma-sig-ink"></div>
+                          <div class="diploma-sig-line"></div>
+                          <strong class="diploma-sig-name" id="cert-sig-1-name"></strong>
+                          <span class="diploma-sig-role" id="cert-sig-1-role"></span>
+                        </div>
+                        <div class="diploma-sig-item">
+                          <div id="cert-sig-2-svg" class="diploma-sig-ink"></div>
+                          <div class="diploma-sig-line"></div>
+                          <strong class="diploma-sig-name" id="cert-sig-2-name"></strong>
+                          <span class="diploma-sig-role" id="cert-sig-2-role"></span>
+                        </div>
+                      </div>
+
+                      <dl class="diploma-dates-list">
+                        <div>
+                          <dt id="cert-awarded-lbl">Issue Date</dt>
+                          <dd class="tabular" id="cert-eff-date"></dd>
+                        </div>
+                        <div>
+                          <dt id="dt-cert-ren">3-Yr Renewal</dt>
+                          <dd class="tabular" id="cert-ren-date"></dd>
+                        </div>
+                        <div>
+                          <dt id="dt-cert-rec">Recertification</dt>
+                          <dd class="tabular" id="cert-rec-date"></dd>
+                        </div>
+                      </dl>
+                    </footer>
+                  </div>
+                </div>
+              </article>
+
+              <!-- SHEET 2: Official Examination Competency Transcript & ISO CR80 Wallet ID Card -->
+              <section class="transcript-sheet" id="printable-transcript" data-cert-program="AWS_CWI" aria-label="Bảng điểm năng lực và thẻ thanh tra zQC">
+                <header class="transcript-head">
+                  <div class="transcript-head-copy">
+                    <div class="transcript-brand-row">
+                      <img src="/images/zqc-logo.png" alt="zQC" width="94" height="34" class="transcript-zqc-logo" />
+                      <span class="transcript-eyebrow" id="cert-transcript-eyebrow">OFFICIAL EXAMINATION TRANSCRIPT · ISO/IEC 17024</span>
+                    </div>
+                    <h3 class="transcript-heading" id="cert-results-heading">Bảng Phân Tích Năng Lực &amp; Xếp Hạng Chứng Chỉ</h3>
+                    <p class="transcript-formula" id="cert-scale-formula"></p>
+                  </div>
+                  <div class="transcript-head-actions">
+                    <div class="transcript-composite-pill" id="cert-composite-badge">
+                      <span class="transcript-comp-lbl" id="cert-comp-lbl">COMPOSITE</span>
+                      <strong class="transcript-comp-val tabular" id="cert-comp-val">87/100</strong>
+                      <span class="transcript-comp-tier" id="cert-comp-tier">ADV · Proficient</span>
+                    </div>
+                    <div class="transcript-btn-pair no-print">
+                      <button type="button" id="btn-download-pdf-hero" class="btn btn-primary btn-sm-pill" data-i18n="btnDownloadPdf">Tải PDF Bằng</button>
+                      <button type="button" id="btn-copy-verify-hero" class="btn btn-secondary btn-sm-pill" data-i18n="btnCopyVerify">Sao chép link tra cứu</button>
+                    </div>
+                  </div>
+                </header>
+
+                <div class="transcript-scale-wrap">
+                  <div id="cert-scale-matrix" class="transcript-scale-matrix"></div>
+                </div>
+
+                <div class="transcript-parts-grid" id="cert-scores-grid"></div>
+
+                <div class="transcript-bottom-row">
+                  <!-- Executive Metallic Pocket Wallet ID Card (ISO CR80 Proportion) -->
+                  <article class="wallet-card" id="printable-wallet-card" data-cert-program="AWS_CWI" aria-label="Thẻ năng lực bỏ túi zQC">
+                    <div class="wallet-head">
+                      <span class="wallet-brand-mini">
+                        <span class="wallet-zqc-chip">
+                          <img src="/images/zqc-logo.png" alt="zQC" width="60" height="22" />
+                        </span>
+                        <span id="wallet-prog-label">AWS CWI</span>
+                      </span>
+                      <strong class="wallet-tier-chip" id="wallet-level">CWI</strong>
+                    </div>
+                    <div class="wallet-body">
+                      <div class="wallet-main-info">
+                        <div class="wallet-chip-row">
+                          <svg class="wallet-emv-chip" viewBox="0 0 36 26" width="32" height="23" aria-hidden="true">
+                            <rect x="1" y="1" width="34" height="24" rx="4" fill="#d4af37" stroke="#9e761b" stroke-width="1" />
+                            <path d="M1 9h10M1 17h10M25 9h10M25 17h10M14 1v24M22 1v24M14 13h8" fill="none" stroke="#856213" stroke-width="0.9" />
+                          </svg>
+                          <div class="wallet-name" id="wallet-name"></div>
+                        </div>
+                        <div class="wallet-meta mono-id tabular" id="wallet-number"></div>
+                        <div class="wallet-meta">Code: <span id="wallet-codebook"></span></div>
+                        <div class="wallet-meta"><span id="wallet-valid-label">Hiệu lực</span>: <span id="wallet-dates" class="tabular"></span></div>
+                      </div>
+                      <svg class="wallet-holo-seal" viewBox="0 0 64 64" width="54" height="54" aria-hidden="true">
+                        <circle cx="32" cy="32" r="28" fill="none" stroke="#d4af37" stroke-width="1.4" stroke-dasharray="3 2" />
+                        <circle cx="32" cy="32" r="22" fill="rgba(212,175,55,0.14)" stroke="#f3d986" stroke-width="1" />
+                        <text x="32" y="33" text-anchor="middle" font-family="'Playfair Display', 'Times New Roman', serif" font-size="13.5" font-weight="700" fill="#f3d986">zQC</text>
+                        <text x="32" y="45" text-anchor="middle" font-family="'Be Vietnam Pro', Arial, sans-serif" font-size="5.2" font-weight="700" fill="#f3d986" letter-spacing="0.5">ISO 17024</text>
+                      </svg>
+                    </div>
+                    <div class="wallet-security-strip">zQC WELDING &amp; NDT QUALIFICATION BOARD · DIGITALLY SIGNED CREDENTIAL</div>
+                  </article>
+
+                  <!-- Official Registry & Cryptographic Verification Panel -->
+                  <aside class="transcript-verify-card">
+                    <h4 class="transcript-about-title" id="cert-about-title">Xác Thực Chứng Chỉ &amp; Bảo Mật Ký Số</h4>
+                    <p class="transcript-about-copy" id="cert-about-copy"></p>
+                    <div class="transcript-verify-foot">
+                      <div id="cert-barcode-svg" class="transcript-barcode-wrap" aria-label="Mã vạch xác thực chứng nhận"></div>
+                      <div class="transcript-verify-meta">
+                        <span class="transcript-sig-tag"><strong id="dt-cert-sig">HMAC-SHA256:</strong> <span class="mono-id" id="cert-sig-hash-full"></span></span>
+                        <span class="transcript-qr-caption" id="cert-qr-caption-text"></span>
+                      </div>
+                    </div>
+                  </aside>
+                </div>
+              </section>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PANEL 4: VERIFY REGISTRY ==================== -->
+        <section id="panel-verify" role="tabpanel" aria-labelledby="tab-verify" hidden>
+          <div class="glass-card">
+            <div class="card-head">
+              <h2 data-i18n="verifyTitle">Cổng Tra Cứu &amp; Xác Minh Chứng Nhận Công Khai</h2>
+              <p class="muted" data-i18n="verifyDesc">Tra cứu chứng nhận theo chương trình (AWS CWI, CSWIP 3.1/3.2, API, IWI, ASME), họ tên hoặc mã chứng nhận và xác thực chữ ký số HMAC-SHA256.</p>
+            </div>
+
+            <search>
+              <form id="verify-search-form" class="verify-search-form">
+                <div class="verify-input-wrap">
+                  <label for="verify-query" data-i18n="verifyQueryLabel">Từ khóa tra cứu (Số chứng nhận, Họ tên, Bộ phận)</label>
+                  <input
+                    id="verify-query"
+                    name="q"
+                    type="search"
+                    placeholder="VD: CWI-2026-841104, CSWIP31, NGUYEN MINH DUC..."
+                    data-i18n-placeholder="verifyQueryPlaceholder"
+                    autocorrect="off"
+                    spellcheck="false"
+                  />
+                </div>
+                <div class="field" style="min-inline-size:11rem;">
+                  <label for="verify-program-filter" data-i18n="verifyProgLabel">Chương trình</label>
+                  <select id="verify-program-filter" class="glass-select">
+                    <option value="">Tất cả</option>
+                  </select>
+                </div>
+                <button type="submit" class="btn btn-primary" data-i18n="verifyBtn">Tra cứu</button>
+              </form>
+            </search>
+
+            <div id="verify-detail-card" class="verify-detail" hidden aria-live="polite"></div>
+
+            <div tabindex="0" role="region" aria-labelledby="registry-table-caption" class="table-wrapper">
+              <table id="registry-table">
+                <caption id="registry-table-caption" data-i18n="navVerifySidebar">Danh sách Chứng nhận đã phát hành</caption>
+                <thead>
+                  <tr>
+                    <th scope="col" data-i18n="thCertNo">Số Chứng Nhận</th>
+                    <th scope="col" data-i18n="thProgram">Chương trình</th>
+                    <th scope="col" data-i18n="thCandidate">Thí sinh</th>
+                    <th scope="col" data-i18n="thDept">Bộ phận</th>
+                    <th scope="col" data-i18n="thAvgPct">Điểm TB</th>
+                    <th scope="col" data-i18n="thEffective">Hiệu lực</th>
+                    <th scope="col" data-i18n="thStatus">Trạng thái</th>
+                    <th scope="col" data-i18n="thActions">Thao tác</th>
+                  </tr>
+                </thead>
+                <tbody id="registry-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== PANEL 5: DEDICATED DOCUMENT LIBRARY ==================== -->
+        <section id="panel-docs" role="tabpanel" aria-labelledby="tab-docs" hidden>
+          <div class="space-y-4">
+            <div class="glass-card docs-hero-bar">
+              <div>
+                <p class="eyebrow" data-i18n="docsEyebrow">THƯ VIỆN TÀI LIỆU &amp; QUY CHUẨN KỸ THUẬT</p>
+                <h2 data-i18n="docsTitle">Tài Liệu Gốc PDF &amp; Sổ Tay Ôn Tập Trọng Tâm</h2>
+                <p class="muted" data-i18n="docsLead">Đọc trực tiếp 12 tài liệu tiêu chuẩn PDF (AWS, API, ASME, ISO 9712, NORSOK) từ Google Drive &amp; tra cứu sổ tay ôn tập trọng tâm.</p>
+              </div>
+              <div class="docs-search-box">
+                <label class="visually-hidden" for="doc-search-input">Tìm từ khóa trong sổ tay tài liệu</label>
+                <input
+                  id="doc-search-input"
+                  type="search"
+                  placeholder="Tìm nhanh: undercut, Heat Input, ISO 9712, API 510, NORSOK..."
+                  data-i18n-placeholder="docsSearchPlaceholder"
+                  autocomplete="off"
+                />
+              </div>
+            </div>
+
+            <div id="doc-drive-banner" class="glass-card drive-banner-card"></div>
+
+            <div class="glass-card docs-pdfs-shell">
+              <div class="panel-head-inline pdf-filter-bar">
+                <h3 data-i18n="docsPdfsHeading">Tài Liệu PDF Gốc &amp; Tiêu Chuẩn Chuyên Ngành (12 PDF)</h3>
+                <div class="topic-filter-pills" id="doc-pdf-group-tabs"></div>
+              </div>
+              <div class="pdf-cards-grid" id="doc-pdfs-grid"></div>
+            </div>
+
+            <div class="glass-card docs-handbook-shell">
+              <div class="panel-head-inline">
+                <h3 data-i18n="docsHandbookHeading">Sổ Tay Tóm Tắt Quy Chuẩn &amp; Công Thức Theo Phần Thi</h3>
+                <div class="topic-filter-pills" id="doc-module-tabs"></div>
+              </div>
+              <div id="doc-modules-list" class="doc-modules-grid"></div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer no-print" aria-label="Thông tin nền tảng và đối tác tiêu chuẩn">
+        <div class="footer-grid">
+          <div class="footer-brand-col">
+            <div class="footer-logo-strip" aria-label="Logo ZQC và các tổ chức quy chuẩn hàn">
+              <span class="org-logo-badge org-badge-footer is-zqc-pill">
+                <img src="/images/zqc-logo.png" alt="ZQC — Welding Quality & Certification" width="102" height="36" />
+              </span>
+              <span class="org-logo-badge org-badge-footer">
+                <img src="/images/aws-logo.png" alt="AWS — American Welding Society" width="38" height="38" />
+              </span>
+              <span class="org-logo-badge org-badge-footer">
+                <img src="/images/twi-logo.png" alt="TWI Certification" width="46" height="36" />
+              </span>
+              <span class="org-logo-badge org-badge-footer is-round">
+                <img src="/images/cswip-logo.png" alt="CSWIP Certification Scheme" width="38" height="38" />
+              </span>
+              <span class="org-logo-badge org-badge-footer is-round">
+                <img src="/images/iiw-logo.png" alt="IIW — International Institute of Welding" width="38" height="38" />
+              </span>
+            </div>
+            <strong class="footer-brand-title">zQC International Welding &amp; NDT Assessment Suite</strong>
+            <p class="footer-desc" data-i18n="footerText">zQC International Certification Suite — Khảo thí &amp; Đánh giá năng lực AWS CWI, CSWIP 3.1/3.2, API, IWI &amp; ASME/NDT.</p>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading" data-i18n="footerColTracks">Chương Trình Khảo Thí</h3>
+            <ul class="footer-links-list">
+              <li><button type="button" class="footer-link-btn" data-footer-program="AWS_CWI">AWS CWI (Part A · BOS Metric · API 1104)</button></li>
+              <li><button type="button" class="footer-link-btn" data-footer-program="CSWIP_3_1">TWI CSWIP 3.1 Welding Inspector (L2)</button></li>
+              <li><button type="button" class="footer-link-btn" data-footer-program="CSWIP_3_2">TWI CSWIP 3.2 Senior Inspector (L3)</button></li>
+              <li><button type="button" class="footer-link-btn" data-footer-program="API">API 510 / 570 / 653 &amp; API 1104</button></li>
+              <li><button type="button" class="footer-link-btn" data-footer-program="IWI">IIW International Welding Inspector (IWI)</button></li>
+              <li><button type="button" class="footer-link-btn" data-footer-program="ASME_NDT">ASME BPVC Sec IX &amp; Sec V NDT</button></li>
+            </ul>
+          </div>
+
+          <div class="footer-col">
+            <h3 class="footer-heading" data-i18n="footerColResources">Tài Nguyên &amp; Xác Minh</h3>
+            <ul class="footer-links-list">
+              <li><button type="button" class="footer-link-btn" data-jump-panel="panel-dashboard" data-i18n="navDashboard">Dashboard Năng lực</button></li>
+              <li><button type="button" class="footer-link-btn" data-jump-panel="panel-docs" data-i18n="navDocsSidebar">Thư viện Tài liệu</button></li>
+            </ul>
+            <div class="footer-standards-meta" data-i18n="footerStandardsMeta">Chuẩn áp dụng: API 1104 (22nd) · BOS 2017 Metric · ISO 5817 · ASME IX/V</div>
+          </div>
+        </div>
+
+        <div class="footer-bottom-bar">
+          <span data-i18n="footerLegalLeft">© zQC Welding Inspection Academy — Hệ thống đào tạo, kiểm tra nội bộ &amp; chuẩn hóa QA/QC Hàn Quốc Tế (VI · EN · Song ngữ)</span>
+          <span class="mono-id" data-i18n="footerLegalRight">HMAC-SHA256 Registry · Zero KYC</span>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS (<dialog>) ==================== -->
+  <!-- 0. Login / Create Account Dialog (Zero CCCD) -->
+  <dialog id="auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
+    <div class="dialog-header">
+      <div class="auth-dialog-brand">
+        <div class="partner-logo-strip auth-logo-strip" id="auth-dialog-logos">
+          <span class="org-logo-badge org-badge-xs is-zqc-pill"><img src="/images/zqc-logo.png" alt="zQC" width="72" height="26" /></span>
+          <span class="org-logo-badge org-badge-xs"><img src="/images/aws-logo.png" alt="AWS" width="26" height="26" /></span>
+          <span class="org-logo-badge org-badge-xs"><img src="/images/twi-logo.png" alt="TWI" width="32" height="25" /></span>
+          <span class="org-logo-badge org-badge-xs is-round"><img src="/images/cswip-logo.png" alt="CSWIP" width="26" height="26" /></span>
+          <span class="org-logo-badge org-badge-xs is-round"><img src="/images/iiw-logo.png" alt="IIW" width="26" height="26" /></span>
+        </div>
+        <div>
+          <h1 id="auth-dialog-title" class="dialog-h1">Đăng Nhập Vào Phòng Thi</h1>
+          <p class="muted" style="margin:0;font-size:0.8rem;" data-i18n="authSubtitle">Chọn tài khoản để mở CSWIP 3.1/3.2, API, AWS CWI, IWI &amp; ASME (không cần CCCD)</p>
+        </div>
+      </div>
+      <button type="button" class="btn-icon-close" data-close-dialog="auth-dialog" aria-label="Đóng hộp thoại đăng nhập">✕</button>
+    </div>
+
+    <div class="auth-dialog-body">
+      <div class="auth-mode-tabs" role="tablist" aria-label="Chế độ tài khoản">
+        <button type="button" id="btn-auth-mode-login" class="mini-pill active" aria-selected="true" data-i18n="authTabLogin">Đăng nhập</button>
+        <button type="button" id="btn-auth-mode-register" class="mini-pill" aria-selected="false" data-i18n="authTabRegister">Tạo tài khoản mới</button>
+      </div>
+
+      <!-- Quick 1-click Demo Button -->
+      <div class="quick-demo-box">
+        <button type="button" id="btn-auth-quick-demo" class="btn btn-glass" style="width:100%;" data-i18n="authQuickDemo">
+          Vào nhanh bằng Tài khoản Mẫu QA/QC (1 chạm)
+        </button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="auth-login-form" novalidate class="auth-form-grid">
+        <div class="field">
+          <label for="login-username" data-i18n="lblLoginUser">Tên đăng nhập hoặc Email *</label>
+          <input id="login-username" name="username" type="text" required minlength="3" autocomplete="username" placeholder="VD: qa.engineer" data-error="login-username-error" />
+          <div id="login-username-error" class="error-msg">✕ Nhập tên đăng nhập hợp lệ từ 3 ký tự trở lên.</div>
+        </div>
+        <div class="field">
+          <label for="login-password" data-i18n="lblLoginPass">Mật khẩu *</label>
+          <input id="login-password" name="password" type="password" required minlength="4" autocomplete="current-password" placeholder="Tối thiểu 4 ký tự" data-error="login-password-error" />
+          <div id="login-password-error" class="error-msg">✕ Nhập mật khẩu tối thiểu 4 ký tự.</div>
+        </div>
+        <div id="auth-login-feedback" class="save-feedback" role="status"></div>
+        <button type="submit" id="btn-submit-login" class="btn btn-primary" style="width:100%;" data-i18n="btnSubmitLogin">Đăng nhập &amp; Chọn phần thi</button>
+      </form>
+
+      <!-- Register Form (Light internal details, NO CCCD!) -->
+      <form id="auth-register-form" novalidate class="auth-form-grid" hidden>
+        <div class="field">
+          <label for="reg-fullname" data-i18n="lblRegName">Họ và tên hiển thị trên chứng chỉ *</label>
+          <input id="reg-fullname" name="fullName" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="VD: NGUYEN VAN AN" data-error="reg-fullname-error" />
+          <div id="reg-fullname-error" class="error-msg">✕ Vui lòng nhập họ tên từ 2 ký tự trở lên.</div>
+        </div>
+        <div class="field">
+          <label for="reg-department" data-i18n="lblRegDept">Bộ phận / Đơn vị</label>
+          <input id="reg-department" name="department" type="text" maxlength="80" placeholder="VD: QA/QC Welding" data-error="reg-department-error" />
+          <div id="reg-department-error" class="error-msg">✕ Tối đa 80 ký tự.</div>
+        </div>
+        <div class="field">
+          <label for="reg-username" data-i18n="lblRegUser">Tên đăng nhập (không dấu, viết liền) *</label>
+          <input id="reg-username" name="username" type="text" required minlength="3" maxlength="60" autocomplete="username" placeholder="VD: vanan.qc" data-error="reg-username-error" />
+          <div id="reg-username-error" class="error-msg">✕ Tên đăng nhập 3–60 ký tự (chữ thường, số, ., _, @).</div>
+        </div>
+        <div class="field">
+          <label for="reg-password" data-i18n="lblRegPass">Mật khẩu *</label>
+          <input id="reg-password" name="password" type="password" required minlength="4" autocomplete="new-password" placeholder="Từ 4 ký tự trở lên" data-error="reg-password-error" />
+          <div id="reg-password-error" class="error-msg">✕ Mật khẩu tối thiểu 4 ký tự.</div>
+        </div>
+        <div id="auth-register-feedback" class="save-feedback" role="status"></div>
+        <button type="submit" id="btn-submit-register" class="btn btn-primary" style="width:100%;" data-i18n="btnSubmitReg">Tạo tài khoản &amp; Vào chọn đề thi</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- 1. Prometric Calculator Dialog -->
+  <dialog id="calc-dialog" closedby="any" aria-labelledby="calc-title">
+    <div class="dialog-header">
+      <h1 id="calc-title" class="dialog-h1" data-i18n="calcTitle">Máy Tính Khoa Học Prometric (Non-Programmable)</h1>
+      <button type="button" class="btn-icon-close" data-close-dialog="calc-dialog" aria-label="Đóng máy tính">✕</button>
+    </div>
+    <div class="calc-body">
+      <input id="calc-display" type="text" readonly aria-label="Màn hình kết quả máy tính" value="0" class="calc-display tabular" />
+      <div class="calc-keys">
+        <button type="button" data-calc="C">C</button>
+        <button type="button" data-calc="(">(</button>
+        <button type="button" data-calc=")">)</button>
+        <button type="button" data-calc="/">÷</button>
+        <button type="button" data-calc="7">7</button>
+        <button type="button" data-calc="8">8</button>
+        <button type="button" data-calc="9">9</button>
+        <button type="button" data-calc="*">×</button>
+        <button type="button" data-calc="4">4</button>
+        <button type="button" data-calc="5">5</button>
+        <button type="button" data-calc="6">6</button>
+        <button type="button" data-calc="-">−</button>
+        <button type="button" data-calc="1">1</button>
+        <button type="button" data-calc="2">2</button>
+        <button type="button" data-calc="3">3</button>
+        <button type="button" data-calc="+">+</button>
+        <button type="button" data-calc="0">0</button>
+        <button type="button" data-calc=".">.</button>
+        <button type="button" data-calc="BACK">⌫</button>
+        <button type="button" data-calc="=" class="calc-eq">=</button>
+      </div>
+      <p class="muted calc-tip" data-i18n="calcTip">Hỗ trợ chuyển đổi nhanh: nhân 25.4 (in → mm), × 145.038 (MPa → psi).</p>
+    </div>
+  </dialog>
+
+  <!-- 2. Open-Book Reference Dialog -->
+  <dialog id="ref-dialog" closedby="any" aria-labelledby="ref-dialog-title" class="ref-dialog">
+    <div class="dialog-header">
+      <div>
+        <h1 id="ref-dialog-title" class="dialog-h1">Tài Liệu Tra Cứu</h1>
+        <p id="ref-dialog-notice" class="muted"></p>
+      </div>
+      <button type="button" class="btn-icon-close" data-close-dialog="ref-dialog" aria-label="Đóng tài liệu">✕</button>
+    </div>
+    <div class="ref-layout">
+      <nav id="ref-bookmark-nav" aria-label="Mục lục Bookmarks" class="ref-sidebar"></nav>
+      <div id="ref-content-pane" class="ref-content"></div>
+    </div>
+  </dialog>
+
+  <!-- 3. Inline PDF Viewer Dialog -->
+  <dialog id="pdf-viewer-dialog" closedby="any" aria-labelledby="pdf-viewer-title" class="ref-dialog pdf-dialog">
+    <div class="dialog-header">
+      <div>
+        <h1 id="pdf-viewer-title" class="dialog-h1">Trình Đọc Tài Liệu PDF</h1>
+        <p id="pdf-viewer-meta" class="muted"></p>
+      </div>
+      <div class="pdf-dialog-actions">
+        <a id="pdf-viewer-download" href="#" download class="btn btn-secondary" data-i18n="pdfDownloadBtn">Tải về PDF</a>
+        <button type="button" class="btn-icon-close" data-close-dialog="pdf-viewer-dialog" aria-label="Đóng trình đọc PDF">✕</button>
+      </div>
+    </div>
+    <div class="pdf-frame-wrap">
+      <iframe id="pdf-viewer-frame" title="Nội dung tài liệu PDF" src="about:blank"></iframe>
+    </div>
+  </dialog>
+
+  <!-- 4. Historical Attempt Evaluation Detail Dialog -->
+  <dialog id="attempt-eval-dialog" closedby="any" aria-labelledby="attempt-eval-title" class="ref-dialog">
+    <div class="dialog-header">
+      <div>
+        <h1 id="attempt-eval-title" class="dialog-h1">Chi Tiết Đánh Giá Bài Thi</h1>
+        <p id="attempt-eval-meta" class="muted"></p>
+      </div>
+      <button type="button" class="btn-icon-close" data-close-dialog="attempt-eval-dialog" aria-label="Đóng đánh giá">✕</button>
+    </div>
+    <div id="attempt-eval-body" class="attempt-eval-body"></div>
+  </dialog>
+
+  <dialog id="exam-camera-dialog" closedby="any" aria-labelledby="exam-camera-title">
+    <div class="dialog-header">
+      <div>
+        <h1 id="exam-camera-title" class="dialog-h1">Hệ Thống Giám Sát Thi — Kiểm Tra Camera</h1>
+        <p class="muted">Bật webcam để vào phòng thi. Hệ thống giám sát trạng thái camera, rời tab/cửa sổ và hành vi sao chép đề thi (không tự động hủy bài do góc nhìn).</p>
+      </div>
+      <button type="button" class="btn-icon-close" id="btn-camera-close-x" aria-label="Đóng kiểm tra camera">✕</button>
+    </div>
+    <div class="camera-check-layout">
+      <div class="camera-preview-shell">
+        <video id="exam-camera-preview" autoplay muted playsinline aria-label="Xem trước camera"></video>
+        <span id="camera-preview-hint" class="camera-preview-hint">Nhấn "Bật camera &amp; Bắt đầu thi" để cấp quyền webcam</span>
+      </div>
+      <ul class="proctor-rules-list">
+        <li>Webcam phải duy trì hoạt động liên tục trong suốt thời gian làm bài.</li>
+        <li>Rời tab, chuyển cửa sổ hoặc ngắt camera sẽ tạm dừng đồng hồ, khóa bài và ghi nhật ký giám sát.</li>
+        <li>Sao chép nội dung câu hỏi và menu chuột phải trong phòng thi được chặn và ghi nhận.</li>
+      </ul>
+      <div id="exam-camera-feedback" class="inline-alert" role="alert" hidden></div>
+      <div class="camera-check-actions">
+        <button type="button" id="btn-camera-cancel" class="btn btn-secondary">Huỷ</button>
+        <button type="button" id="btn-camera-start" class="btn btn-primary">Bật camera &amp; Bắt đầu thi</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="exam-monitor-dialog" closedby="any" aria-labelledby="exam-monitor-title">
+    <div class="dialog-header">
+      <div>
+        <h1 id="exam-monitor-title" class="dialog-h1">Nhật Ký Hệ Thống Giám Sát Thi</h1>
+        <p class="muted">Trạng thái camera, mức độ tập trung và các sự kiện đã ghi nhận trong phiên thi.</p>
+      </div>
+      <button type="button" class="btn-icon-close" data-close-dialog="exam-monitor-dialog" aria-label="Đóng giám sát">✕</button>
+    </div>
+    <div class="monitor-grid">
+      <div class="monitor-stats-row">
+        <div class="monitor-state"><span>Camera</span><strong id="monitor-camera-state">Chưa bật</strong></div>
+        <div class="monitor-state"><span>Trạng thái tab</span><strong id="monitor-focus-state">Đang hoạt động</strong></div>
+        <div class="monitor-state"><span>Tổng cảnh báo</span><strong id="monitor-warning-total" class="tabular">0</strong></div>
+      </div>
+      <div class="monitor-log-box">
+        <span class="kpi-label">Nhật ký sự kiện phiên thi</span>
+        <ol id="monitor-event-list" class="monitor-event-list" aria-live="polite"></ol>
+      </div>
+    </div>
+  </dialog>
+
+  <script type="module" src="/app.mjs"></script>
+</body>
+</html>

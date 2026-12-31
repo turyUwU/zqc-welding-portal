@@ -1,0 +1,13 @@
+{
+  "name": "cwi-portal",
+  "version": "1.0.0",
+  "description": "AWS Certified Welding Inspector (CWI) Examination, Proctoring Simulation & Certificate Issuance Portal",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

@@ -1,0 +1,17 @@
+# Dependencies
+node_modules/
+
+# Environment & secrets
+.env
+.env.*
+data/.hmac_secret
+
+# Local SQLite database runtime files
+data/*.db
+data/*.db-wal
+data/*.db-shm
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
