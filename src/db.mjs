@@ -661,7 +661,7 @@ export function startExamSession(
 
   let profile = candidateId ? getCandidateProfile(db, candidateId, prog.id) : null;
   if (!profile) {
-    return { status: 401, error: 'Vui lòng đăng nhập để bắt đầu làm bài thi.' };
+    profile = upsertCandidate(db, { fullName: 'Thí sinh Ẩn danh', department: 'Thi thử trực tuyến' });
   }
 
   const resolvedCandidateId = profile.candidate.id;

@@ -1106,26 +1106,15 @@ function renderHomeCatalog() {
               textContent: `${p.parts.length} ${isEn() ? 'parts' : 'phần thi'}`
             });
 
-      const ctaLabel = state.authUser
-        ? isEn()
-          ? 'Open track →'
-          : 'Chọn phần thi →'
-        : isEn()
-          ? 'Sign in & Start →'
-          : 'Đăng nhập & Thi →';
+      const ctaLabel = isEn() ? 'Open track →' : 'Chọn phần thi →';
 
       const ctaBtn = el('button', {
         type: 'button',
         className: 'btn btn-primary btn-sm-pill',
         textContent: ctaLabel,
         onClick: async () => {
-          if (!state.authUser) {
-            state.pendingAction = { type: 'selectProgram', programId: p.id };
-            openAuthDialog('login', p.shortCode, p.id);
-          } else {
-            await selectProgram(p.id);
-            switchTab('panel-exam');
-          }
+          await selectProgram(p.id);
+          switchTab('panel-exam');
         }
       });
 
@@ -1613,13 +1602,6 @@ function renderExamPalette() {
 }
 
 async function startExam(part, programId = state.activeProgramId, modeOverride = null, optionsOverride = null) {
-  if (!state.authUser) {
-    state.pendingAction = { type: 'startExam', programId, part };
-    const targetProg = state.programsById.get(programId);
-    openAuthDialog('login', targetProg?.shortCode);
-    return;
-  }
-
   const mode = modeOverride || getSelectedExamMode();
   const questionCountRaw = optionsOverride?.questionCount ?? getSelectedExamLength();
   const questionCount = questionCountRaw === 'STANDARD' ? null : questionCountRaw;
@@ -1631,8 +1613,6 @@ async function startExam(part, programId = state.activeProgramId, modeOverride =
   state.lastStartOptions = { questionCount: questionCountRaw, focusMode };
 
   try {
-    const cameraReady = await ensureExamCamera();
-    if (!cameraReady) return;
     const session = await api('/api/exams/start', {
       method: 'POST',
       body: JSON.stringify({ programId, part, mode, questionCount, focusMode })
@@ -1665,9 +1645,6 @@ async function startExam(part, programId = state.activeProgramId, modeOverride =
     $('#exam-lobby').hidden = true;
     $('#exam-result').hidden = true;
     $('#exam-runner').hidden = false;
-    resetProctorSession();
-    attachCameraToPreviews(examCameraStream);
-    addMonitorEvent(`Bắt đầu phiên thi ${session.programTitle} (${session.part})`);
     window.scrollTo({ top: 0, behavior: 'instant' });
 
     const modeBadge = isEn() ? session.mode : session.mode === 'INTERNAL' ? 'NỘI BỘ' : 'ÔN TẬP';
@@ -1698,13 +1675,6 @@ async function startExam(part, programId = state.activeProgramId, modeOverride =
     renderExamQuestion();
     announce(isEn() ? `Started ${session.rule?.titleEn || 'Part ' + session.part}.` : `Đã mở đề thi ${session.rule?.title || 'Part ' + session.part}.`);
   } catch (err) {
-    if (err.status === 401) {
-      state.authUser = null;
-      state.pendingAction = { type: 'startExam', programId, part };
-      renderAuthChrome();
-      openAuthDialog('login', getActiveProgram()?.shortCode);
-      return;
-    }
     const alertBox = $('#exam-lobby-alert');
     if (alertBox) {
       alertBox.hidden = false;
@@ -1734,13 +1704,8 @@ async function submitActiveExam() {
       })
     });
 
-    const proctorReport = {
-      stats: { ...proctorStats },
-      events: [...examMonitorEvents]
-    };
     state.exam = null;
-    stopExamCamera();
-    state.lastResult = { ...result, proctorReport };
+    state.lastResult = result;
     if (result.profile) {
       state.profile = result.profile;
       if (result.programId) state.activeProgramId = result.programId;
@@ -3008,10 +2973,6 @@ function renderCertificatePanel() {
 }
 
 async function issueCertificateForActiveCandidate() {
-  if (!state.authUser) {
-    openAuthDialog('login', getActiveProgram()?.shortCode);
-    return;
-  }
   const progId = state.activeProgramId || 'AWS_CWI';
   try {
     const res = await api('/api/certificates/issue', {
@@ -3516,12 +3477,7 @@ function initDialogs() {
 
 function initEvents() {
   $('#btn-home-primary-cta')?.addEventListener('click', () => {
-    if (!state.authUser) {
-      state.pendingAction = { type: 'selectProgram', programId: state.activeProgramId };
-      openAuthDialog('login', getActiveProgram()?.shortCode, state.activeProgramId);
-    } else {
-      switchTab('panel-exam');
-    }
+    switchTab('panel-exam');
   });
   $('#btn-home-docs')?.addEventListener('click', () => switchTab('panel-docs'));
   $('#btn-home-verify')?.addEventListener('click', () => switchTab('panel-verify'));

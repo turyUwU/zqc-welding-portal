@@ -43,13 +43,13 @@ test('Home programs catalog, auth enforcement, register -> multi-program CSWIP 3
       ['AWS_CWI', 'CSWIP_3_1', 'CSWIP_3_2', 'API', 'IWI', 'ASME_NDT']
     );
 
-    // 2. Unauthenticated exam start is blocked cleanly with 401
+    // 2. Unauthenticated exam start is allowed for anonymous practice
     const unauthRes = await fetch(`${baseUrl}/api/exams/start`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ programId: 'CSWIP_3_1', part: 'A' })
     });
-    assert.equal(unauthRes.status, 401);
+    assert.equal(unauthRes.status, 201);
 
     // 3. Register new internal account (username + password + fullName + department, NO CCCD)
     const regRes = await fetch(`${baseUrl}/api/auth/register`, {
@@ -253,6 +253,22 @@ test('Quick demo login, wrong password rejection, logout, library PDF & static c
     assert.equal(anyOptionShuffled, true, 'At least some questions should display shuffled option orders');
     assert.ok(run1.practiceKeys && run1.practiceKeys[run1.questions[0].id], 'PRACTICE mode exposes instant practiceKeys');
 
+    // Anonymous candidates can start and submit without a login session.
+    const anonStartRes = await fetch(`${baseUrl}/api/exams/start`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ programId: 'AWS_CWI', part: 'A', mode: 'PRACTICE', questionCount: 1 })
+    });
+    assert.equal(anonStartRes.status, 201);
+    const anonRun = await anonStartRes.json();
+    assert.ok(anonRun.attemptId);
+    const anonSubmitRes = await fetch(`${baseUrl}/api/exams/submit`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ attemptId: anonRun.attemptId, answers: {}, durationSeconds: 1 })
+    });
+    assert.equal(anonSubmitRes.status, 200);
+
     // Verify MIXED Combined Full-Track Mock + custom length + WEAKEST focus + no keys in INTERNAL mode
     const quickCswip = await (await fetch(`${baseUrl}/api/exams/start`, {
       method: 'POST',
@@ -295,15 +311,18 @@ test('Quick demo login, wrong password rejection, logout, library PDF & static c
     assert.doesNotMatch(html, /data-jump-panel="panel-verify"/);
     assert.doesNotMatch(html, /id="tab-verify"/);
     assert.doesNotMatch(html, /id="btn-home-verify"/);
-    assert.match(html, /id="exam-camera-dialog"/);
-    assert.match(html, /id="exam-camera-status"/);
-    assert.match(html, /id="exam-live-cam"/);
-    assert.match(html, /id="exam-proctor-card"/);
-    assert.match(html, /id="exam-monitor-dialog"/);
-    assert.match(html, /id="exam-attention-lock"/);
-    assert.match(html, /id="btn-open-exam-monitor"/);
-    assert.match(html, /id="btn-recover-camera"/);
-    assert.match(html, /id="result-proctor-card"/);
+    assert.doesNotMatch(html, /id="btn-header-login"/);
+    assert.doesNotMatch(html, /id="btn-banner-login"/);
+    assert.doesNotMatch(html, /id="auth-dialog"/);
+    assert.doesNotMatch(html, /id="exam-camera-dialog"/);
+    assert.doesNotMatch(html, /id="exam-camera-status"/);
+    assert.doesNotMatch(html, /id="exam-live-cam"/);
+    assert.doesNotMatch(html, /id="exam-proctor-card"/);
+    assert.doesNotMatch(html, /id="exam-monitor-dialog"/);
+    assert.doesNotMatch(html, /id="exam-attention-lock"/);
+    assert.doesNotMatch(html, /id="btn-open-exam-monitor"/);
+    assert.doesNotMatch(html, /id="btn-recover-camera"/);
+    assert.doesNotMatch(html, /id="result-proctor-card"/);
 
     // Verify direct Certificate PDF export endpoints (issued CWI-2026-841104 + Specimen PDF)
     const certPdfRes = await fetch(`${baseUrl}/api/certificates/CWI-2026-841104/pdf?lang=bi`);

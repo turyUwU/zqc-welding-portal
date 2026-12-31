@@ -434,12 +434,9 @@ export function createCwiHandler({
       }
 
       if (pathname === '/api/exams/start' && method === 'POST') {
-        if (!sessionUser) {
-          return sendJson(res, 401, { error: 'Vui lòng đăng nhập trước khi bắt đầu bài thi.' });
-        }
         const body = await readJsonBody(req);
         const result = startExamSession(db, {
-          candidateId: sessionUser.candidateId,
+          candidateId: sessionUser?.candidateId || null,
           programId: String(body.programId || 'AWS_CWI'),
           part: String(body.part || '').toUpperCase(),
           mode: String(body.mode || 'INTERNAL').toUpperCase(),
@@ -453,9 +450,6 @@ export function createCwiHandler({
       }
 
       if (pathname === '/api/exams/submit' && method === 'POST') {
-        if (!sessionUser) {
-          return sendJson(res, 401, { error: 'Phiên đăng nhập đã hết hạn. Vui lòng đăng nhập lại.' });
-        }
         const body = await readJsonBody(req);
         const result = submitExamSession(db, {
           attemptId: String(body.attemptId || ''),

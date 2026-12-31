@@ -94,17 +94,10 @@
         </button>
       </nav>
 
-      <div class="sidebar-footer">
-        <div class="sidebar-user-card" id="sidebar-user-card">
-          <div class="user-avatar-dot" aria-hidden="true">
-            <span class="online-indicator" id="sidebar-online-dot" hidden></span>
-            <span id="sidebar-avatar-initials">?</span>
-          </div>
-          <div class="user-card-meta">
+      <div class="sidebar-footer"><div class="user-card-meta">
             <strong id="sidebar-user-name">Chưa đăng nhập</strong>
             <span id="sidebar-user-dept">Bấm để đăng nhập</span>
           </div>
-          <button type="button" id="btn-sidebar-auth" class="btn-sidebar-action" title="Đăng nhập / Đăng xuất">Vào</button>
         </div>
       </div>
     </aside>
@@ -173,17 +166,6 @@
                 <path d="M10 2v2M10 16v2M2 10h2M16 10h2M4.3 4.3l1.4 1.4M14.3 14.3l1.4 1.4M15.7 4.3l-1.4 1.4M5.7 14.3l-1.4 1.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" />
               </svg>
             </button>
-
-            <button type="button" id="btn-header-login" class="btn btn-primary btn-sm-pill" data-i18n="headerLoginBtn">Đăng nhập</button>
-
-            <div class="header-user-cluster" id="header-user-cluster" hidden>
-              <div class="header-status active" id="header-candidate-badge">
-                <span class="status-dot" aria-hidden="true"></span>
-                <span id="header-candidate-text">Thí sinh</span>
-              </div>
-              <button type="button" id="btn-header-logout" class="btn btn-ghost btn-sm-pill" title="Đăng xuất" data-i18n="headerLogoutBtn">Thoát</button>
-            </div>
-          </div>
         </div>
       </header>
 
@@ -256,16 +238,6 @@
         <!-- ==================== PANEL 1: SELECT PROGRAM & EXAM CENTER ==================== -->
         <section id="panel-exam" role="tabpanel" aria-labelledby="tab-exam" hidden>
           <div id="exam-lobby" class="space-y-4">
-            <!-- Auth Notice Banner when not signed in -->
-            <div id="exam-auth-banner" class="glass-card auth-gate-banner" hidden>
-              <div>
-                <p class="eyebrow" data-i18n="authGateEyebrow">YÊU CẦU ĐĂNG NHẬP ĐỂ BẮT ĐẦU LÀM BÀI</p>
-                <h2 data-i18n="authGateTitle">Đăng Nhập Tài Khoản Để Lưu Kết Quả &amp; Cấp Chứng Chỉ</h2>
-                <p class="muted" data-i18n="authGateDesc">Không yêu cầu CCCD hoặc giấy khám thị lực — chỉ cần tài khoản (hoặc dùng 1 chạm tài khoản Mẫu QA/QC) là có thể mở toàn bộ đề thi CSWIP, API, AWS CWI, IWI.</p>
-              </div>
-              <button type="button" id="btn-banner-login" class="btn btn-primary" data-i18n="authGateBtn">Đăng nhập / Tạo tài khoản</button>
-            </div>
-
             <!-- Clean Track Selector & Flexible Exam Options Bar -->
             <div class="glass-card lobby-workbench">
               <div class="lobby-track-head">
@@ -359,25 +331,10 @@
                 <button type="button" id="btn-open-calc" class="btn btn-secondary" data-i18n="btnCalc">Máy tính Prometric</button>
                 <button type="button" id="btn-open-bos" class="btn btn-secondary" hidden data-i18n="btnBos">Sổ tay BOS 2017</button>
                 <button type="button" id="btn-open-api" class="btn btn-secondary" hidden data-i18n="btnApi">API 1104 Bookmarks (No Ctrl+F)</button>
-                <div id="exam-camera-status" class="exam-camera-status" role="status">Camera chưa khởi động</div>
-                <span id="exam-warning-pill" class="exam-warning-pill tabular" aria-live="polite">Cảnh báo: 0</span>
-                <button type="button" id="btn-open-exam-monitor" class="btn btn-secondary btn-sm-pill">Giám sát thi</button>
-                <button type="button" id="btn-recover-camera" class="btn btn-accent btn-sm-pill" hidden>Bật lại camera</button>
                 <div class="timer-box" aria-live="off">
                   <span class="timer-label" data-i18n="timerRemaining">Còn lại</span>
                   <time id="exam-timer" class="timer-clock tabular">120:00</time>
                 </div>
-              </div>
-            </div>
-
-            <div id="exam-attention-lock" class="inline-alert exam-attention-lock" hidden role="alert">
-              <div class="attention-lock-copy">
-                <strong id="exam-attention-title">Bài thi đang tạm dừng — Hệ thống giám sát</strong>
-                <span id="exam-attention-message"></span>
-              </div>
-              <div class="attention-lock-actions">
-                <button type="button" id="btn-attention-camera" class="btn btn-accent" hidden>Bật lại camera</button>
-                <button type="button" id="btn-attention-resume" class="btn btn-primary">Quay lại và tiếp tục</button>
               </div>
             </div>
             <div class="exam-workspace">
@@ -413,26 +370,7 @@
               </div>
 
               <aside class="glass-card q-palette-card" aria-label="Bảng điều hướng câu hỏi và giám sát">
-                <div id="exam-proctor-card" class="exam-proctor-card" aria-label="Camera giám sát trực tiếp">
-                  <div class="proctor-card-head">
-                    <span class="proctor-live-pill" id="proctor-live-pill">
-                      <span class="proctor-dot" aria-hidden="true"></span>
-                      <span id="proctor-live-label">GIÁM SÁT</span>
-                    </span>
-                    <span class="mono-id tabular proctor-warn-mini" id="proctor-warn-mini">0 cảnh báo</span>
-                  </div>
-                  <div class="proctor-video-wrap">
-                    <video id="exam-live-cam" autoplay muted playsinline aria-label="Camera giám sát trực tiếp trong phòng thi"></video>
-                    <div id="proctor-video-offline" class="proctor-video-offline" hidden>Camera ngắt kết nối</div>
-                  </div>
-                  <div class="proctor-mini-stats">
-                    <span>Rời tab: <strong id="proctor-tab-count" class="tabular">0</strong></span>
-                    <span>Ngắt cam: <strong id="proctor-cam-drops" class="tabular">0</strong></span>
-                    <span>Sao chép: <strong id="proctor-copy-count" class="tabular">0</strong></span>
-                  </div>
-                </div>
 
-                <div class="palette-head">
                   <h3 data-i18n="paletteHeading">Bảng câu hỏi</h3>
                   <span id="palette-answered-count" class="tabular muted">0/0</span>
                 </div>
@@ -466,18 +404,6 @@
               <button type="button" id="btn-back-lobby" class="btn btn-secondary" data-i18n="btnBackLobby">← Quay lại chọn phần thi</button>
               <button type="button" id="btn-go-dashboard-after-submit" class="btn btn-glass" data-i18n="btnViewDash">Xem Dashboard Năng lực</button>
             </div>
-
-            <div id="result-proctor-card" class="glass-card result-proctor-card" hidden>
-              <div class="panel-head-inline">
-                <div>
-                  <h3>Báo Cáo Giám Sát Phiên Thi</h3>
-                  <p id="result-proctor-summary" class="muted"></p>
-                </div>
-                <span id="result-proctor-badge" class="pill pill-success">Hợp lệ</span>
-              </div>
-              <ol id="result-proctor-log" class="monitor-event-list"></ol>
-            </div>
-
             <div class="glass-card">
               <h3 data-i18n="resTopicHeading">Đánh giá &amp; Phân tích theo chuyên đề</h3>
               <p id="result-eval-summary" class="muted"></p>
@@ -1020,80 +946,6 @@
 
   <!-- ==================== MODALS (<dialog>) ==================== -->
   <!-- 0. Login / Create Account Dialog (Zero CCCD) -->
-  <dialog id="auth-dialog" closedby="any" aria-labelledby="auth-dialog-title">
-    <div class="dialog-header">
-      <div class="auth-dialog-brand">
-        <div class="partner-logo-strip auth-logo-strip" id="auth-dialog-logos">
-          <span class="org-logo-badge org-badge-xs is-zqc-pill"><img src="/images/zqc-logo.png" alt="zQC" width="72" height="26" /></span>
-          <span class="org-logo-badge org-badge-xs"><img src="/images/aws-logo.png" alt="AWS" width="26" height="26" /></span>
-          <span class="org-logo-badge org-badge-xs"><img src="/images/twi-logo.png" alt="TWI" width="32" height="25" /></span>
-          <span class="org-logo-badge org-badge-xs is-round"><img src="/images/cswip-logo.png" alt="CSWIP" width="26" height="26" /></span>
-          <span class="org-logo-badge org-badge-xs is-round"><img src="/images/iiw-logo.png" alt="IIW" width="26" height="26" /></span>
-        </div>
-        <div>
-          <h1 id="auth-dialog-title" class="dialog-h1">Đăng Nhập Vào Phòng Thi</h1>
-          <p class="muted" style="margin:0;font-size:0.8rem;" data-i18n="authSubtitle">Chọn tài khoản để mở CSWIP 3.1/3.2, API, AWS CWI, IWI &amp; ASME (không cần CCCD)</p>
-        </div>
-      </div>
-      <button type="button" class="btn-icon-close" data-close-dialog="auth-dialog" aria-label="Đóng hộp thoại đăng nhập">✕</button>
-    </div>
-
-    <div class="auth-dialog-body">
-      <div class="auth-mode-tabs" role="tablist" aria-label="Chế độ tài khoản">
-        <button type="button" id="btn-auth-mode-login" class="mini-pill active" aria-selected="true" data-i18n="authTabLogin">Đăng nhập</button>
-        <button type="button" id="btn-auth-mode-register" class="mini-pill" aria-selected="false" data-i18n="authTabRegister">Tạo tài khoản mới</button>
-      </div>
-
-      <!-- Quick 1-click Demo Button -->
-      <div class="quick-demo-box">
-        <button type="button" id="btn-auth-quick-demo" class="btn btn-glass" style="width:100%;" data-i18n="authQuickDemo">
-          Vào nhanh bằng Tài khoản Mẫu QA/QC (1 chạm)
-        </button>
-      </div>
-
-      <!-- Login Form -->
-      <form id="auth-login-form" novalidate class="auth-form-grid">
-        <div class="field">
-          <label for="login-username" data-i18n="lblLoginUser">Tên đăng nhập hoặc Email *</label>
-          <input id="login-username" name="username" type="text" required minlength="3" autocomplete="username" placeholder="VD: qa.engineer" data-error="login-username-error" />
-          <div id="login-username-error" class="error-msg">✕ Nhập tên đăng nhập hợp lệ từ 3 ký tự trở lên.</div>
-        </div>
-        <div class="field">
-          <label for="login-password" data-i18n="lblLoginPass">Mật khẩu *</label>
-          <input id="login-password" name="password" type="password" required minlength="4" autocomplete="current-password" placeholder="Tối thiểu 4 ký tự" data-error="login-password-error" />
-          <div id="login-password-error" class="error-msg">✕ Nhập mật khẩu tối thiểu 4 ký tự.</div>
-        </div>
-        <div id="auth-login-feedback" class="save-feedback" role="status"></div>
-        <button type="submit" id="btn-submit-login" class="btn btn-primary" style="width:100%;" data-i18n="btnSubmitLogin">Đăng nhập &amp; Chọn phần thi</button>
-      </form>
-
-      <!-- Register Form (Light internal details, NO CCCD!) -->
-      <form id="auth-register-form" novalidate class="auth-form-grid" hidden>
-        <div class="field">
-          <label for="reg-fullname" data-i18n="lblRegName">Họ và tên hiển thị trên chứng chỉ *</label>
-          <input id="reg-fullname" name="fullName" type="text" required minlength="2" maxlength="120" autocomplete="name" placeholder="VD: NGUYEN VAN AN" data-error="reg-fullname-error" />
-          <div id="reg-fullname-error" class="error-msg">✕ Vui lòng nhập họ tên từ 2 ký tự trở lên.</div>
-        </div>
-        <div class="field">
-          <label for="reg-department" data-i18n="lblRegDept">Bộ phận / Đơn vị</label>
-          <input id="reg-department" name="department" type="text" maxlength="80" placeholder="VD: QA/QC Welding" data-error="reg-department-error" />
-          <div id="reg-department-error" class="error-msg">✕ Tối đa 80 ký tự.</div>
-        </div>
-        <div class="field">
-          <label for="reg-username" data-i18n="lblRegUser">Tên đăng nhập (không dấu, viết liền) *</label>
-          <input id="reg-username" name="username" type="text" required minlength="3" maxlength="60" autocomplete="username" placeholder="VD: vanan.qc" data-error="reg-username-error" />
-          <div id="reg-username-error" class="error-msg">✕ Tên đăng nhập 3–60 ký tự (chữ thường, số, ., _, @).</div>
-        </div>
-        <div class="field">
-          <label for="reg-password" data-i18n="lblRegPass">Mật khẩu *</label>
-          <input id="reg-password" name="password" type="password" required minlength="4" autocomplete="new-password" placeholder="Từ 4 ký tự trở lên" data-error="reg-password-error" />
-          <div id="reg-password-error" class="error-msg">✕ Mật khẩu tối thiểu 4 ký tự.</div>
-        </div>
-        <div id="auth-register-feedback" class="save-feedback" role="status"></div>
-        <button type="submit" id="btn-submit-register" class="btn btn-primary" style="width:100%;" data-i18n="btnSubmitReg">Tạo tài khoản &amp; Vào chọn đề thi</button>
-      </form>
-    </div>
-  </dialog>
 
   <!-- 1. Prometric Calculator Dialog -->
   <dialog id="calc-dialog" closedby="any" aria-labelledby="calc-title">
@@ -1171,53 +1023,6 @@
       <button type="button" class="btn-icon-close" data-close-dialog="attempt-eval-dialog" aria-label="Đóng đánh giá">✕</button>
     </div>
     <div id="attempt-eval-body" class="attempt-eval-body"></div>
-  </dialog>
-
-  <dialog id="exam-camera-dialog" closedby="any" aria-labelledby="exam-camera-title">
-    <div class="dialog-header">
-      <div>
-        <h1 id="exam-camera-title" class="dialog-h1">Hệ Thống Giám Sát Thi — Kiểm Tra Camera</h1>
-        <p class="muted">Bật webcam để vào phòng thi. Hệ thống giám sát trạng thái camera, rời tab/cửa sổ và hành vi sao chép đề thi (không tự động hủy bài do góc nhìn).</p>
-      </div>
-      <button type="button" class="btn-icon-close" id="btn-camera-close-x" aria-label="Đóng kiểm tra camera">✕</button>
-    </div>
-    <div class="camera-check-layout">
-      <div class="camera-preview-shell">
-        <video id="exam-camera-preview" autoplay muted playsinline aria-label="Xem trước camera"></video>
-        <span id="camera-preview-hint" class="camera-preview-hint">Nhấn "Bật camera &amp; Bắt đầu thi" để cấp quyền webcam</span>
-      </div>
-      <ul class="proctor-rules-list">
-        <li>Webcam phải duy trì hoạt động liên tục trong suốt thời gian làm bài.</li>
-        <li>Rời tab, chuyển cửa sổ hoặc ngắt camera sẽ tạm dừng đồng hồ, khóa bài và ghi nhật ký giám sát.</li>
-        <li>Sao chép nội dung câu hỏi và menu chuột phải trong phòng thi được chặn và ghi nhận.</li>
-      </ul>
-      <div id="exam-camera-feedback" class="inline-alert" role="alert" hidden></div>
-      <div class="camera-check-actions">
-        <button type="button" id="btn-camera-cancel" class="btn btn-secondary">Huỷ</button>
-        <button type="button" id="btn-camera-start" class="btn btn-primary">Bật camera &amp; Bắt đầu thi</button>
-      </div>
-    </div>
-  </dialog>
-
-  <dialog id="exam-monitor-dialog" closedby="any" aria-labelledby="exam-monitor-title">
-    <div class="dialog-header">
-      <div>
-        <h1 id="exam-monitor-title" class="dialog-h1">Nhật Ký Hệ Thống Giám Sát Thi</h1>
-        <p class="muted">Trạng thái camera, mức độ tập trung và các sự kiện đã ghi nhận trong phiên thi.</p>
-      </div>
-      <button type="button" class="btn-icon-close" data-close-dialog="exam-monitor-dialog" aria-label="Đóng giám sát">✕</button>
-    </div>
-    <div class="monitor-grid">
-      <div class="monitor-stats-row">
-        <div class="monitor-state"><span>Camera</span><strong id="monitor-camera-state">Chưa bật</strong></div>
-        <div class="monitor-state"><span>Trạng thái tab</span><strong id="monitor-focus-state">Đang hoạt động</strong></div>
-        <div class="monitor-state"><span>Tổng cảnh báo</span><strong id="monitor-warning-total" class="tabular">0</strong></div>
-      </div>
-      <div class="monitor-log-box">
-        <span class="kpi-label">Nhật ký sự kiện phiên thi</span>
-        <ol id="monitor-event-list" class="monitor-event-list" aria-live="polite"></ol>
-      </div>
-    </div>
   </dialog>
 
   <script type="module" src="/app.mjs"></script>
