@@ -82,11 +82,30 @@ function parseSessionCookie(req) {
   return '';
 }
 
-function sessionCookieHeader(token, maxAgeSeconds = 2592000) {
-  return `cwi_session=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAgeSeconds}`;
+function sessionCookieHeader(token, maxAgeSeconds = 2592000, isSecure = false) {
+  const secureFlag = isSecure ? '; Secure' : '';
+  return `cwi_session=${encodeURIComponent(token)}; HttpOnly; SameSite=Lax; Path=/; Max-Age=${maxAgeSeconds}${secureFlag}`;
 }
 
 async function readJsonBody(req, maxBytes = 1024 * 128) {
+  if (req.body !== undefined) {
+    if (typeof req.body === 'string') {
+      try {
+        return req.body ? JSON.parse(req.body) : {};
+      } catch {
+        throw Object.assign(new Error('JSON không hợp lệ.'), { statusCode: 400 });
+      }
+    }
+    if (Buffer.isBuffer(req.body)) {
+      try {
+        const raw = req.body.toString('utf8');
+        return raw ? JSON.parse(raw) : {};
+      } catch {
+        throw Object.assign(new Error('JSON không hợp lệ.'), { statusCode: 400 });
+      }
+    }
+    return req.body && typeof req.body === 'object' ? req.body : {};
+  }
   return new Promise((resolve, reject) => {
     let total = 0;
     const chunks = [];
@@ -142,21 +161,26 @@ function serveStatic(req, res, pathname) {
   });
 }
 
-export function createCwiServer({
-  dbPath = path.join(__dirname, 'data', 'cwi.db'),
-  dataDir = path.join(__dirname, 'data'),
+export function createCwiHandler({
+  dbPath = process.env.VERCEL === '1'
+    ? path.join('/tmp', 'cwi-portal', 'cwi.db')
+    : path.join(__dirname, 'data', 'cwi.db'),
+  dataDir = process.env.VERCEL === '1'
+    ? path.join('/tmp', 'cwi-portal')
+    : path.join(__dirname, 'data'),
   seed = true
 } = {}) {
   const db = initDb(dbPath);
-  const hmacSecret = loadOrCreateHmacSecret(dbPath === ':memory:' ? ':memory:' : dataDir);
+  const hmacSecret = process.env.HMAC_SECRET || loadOrCreateHmacSecret(dbPath === ':memory:' ? ':memory:' : dataDir);
   if (seed) {
     seedDemoRegistry(db, hmacSecret);
   }
 
-  const server = http.createServer(async (req, res) => {
+  const handler = async (req, res) => {
     const url = new URL(req.url || '/', `http://${req.headers.host || 'localhost'}`);
     const pathname = url.pathname;
     const method = req.method || 'GET';
+    const isSecureReq = process.env.VERCEL === '1' || req.headers['x-forwarded-proto'] === 'https';
 
     try {
       const rawToken = parseSessionCookie(req);
@@ -203,7 +227,7 @@ export function createCwiServer({
           res,
           200,
           { user: resAuth.data.user, profile },
-          { 'Set-Cookie': sessionCookieHeader(resAuth.data.rawToken) }
+          { 'Set-Cookie': sessionCookieHeader(resAuth.data.rawToken, 2592000, isSecureReq) }
         );
       }
 
@@ -222,7 +246,7 @@ export function createCwiServer({
           res,
           201,
           { user: resReg.data.user, profile },
-          { 'Set-Cookie': sessionCookieHeader(resReg.data.rawToken) }
+          { 'Set-Cookie': sessionCookieHeader(resReg.data.rawToken, 2592000, isSecureReq) }
         );
       }
 
@@ -234,13 +258,13 @@ export function createCwiServer({
           res,
           200,
           { user: resDemo.data.user, profile },
-          { 'Set-Cookie': sessionCookieHeader(resDemo.data.rawToken) }
+          { 'Set-Cookie': sessionCookieHeader(resDemo.data.rawToken, 2592000, isSecureReq) }
         );
       }
 
       if (pathname === '/api/auth/logout' && method === 'POST') {
         if (rawToken) logoutSession(db, rawToken);
-        return sendJson(res, 200, { ok: true }, { 'Set-Cookie': sessionCookieHeader('', 0) });
+        return sendJson(res, 200, { ok: true }, { 'Set-Cookie': sessionCookieHeader('', 0, isSecureReq) });
       }
 
       if (pathname === '/api/reference/bos-2017' && method === 'GET') {
@@ -603,7 +627,14 @@ export function createCwiServer({
       const msg = status < 500 ? err.message : 'Lỗi xử lý máy chủ nội bộ.';
       sendJson(res, status, { error: msg });
     }
-  });
+  };
+
+  return { handler, db };
+}
+
+export function createCwiServer(options = {}) {
+  const { handler, db } = createCwiHandler(options);
+  const server = http.createServer(handler);
 
   return {
     server,

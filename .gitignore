@@ -1,5 +1,6 @@
-# Dependencies
+# Dependencies & Vercel local link
 node_modules/
+.vercel/
 
 # Environment & secrets
 .env

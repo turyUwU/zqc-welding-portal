@@ -355,6 +355,24 @@ test('Quick demo login, wrong password rejection, logout, library PDF & static c
     assert.equal(qrMat.modules[qrMat.size - 1][0], 1); // Bottom-left finder corner
     const qrSvgStr = buildQrSvg('http://127.0.0.1:4175/#verify=CWI-2026-841104', { sizePx: 100 });
     assert.ok(qrSvgStr.includes('<path d="M') && qrSvgStr.includes('xmlns="http://www.w3.org/2000/svg"'));
+
+    // Verify Vercel serverless entrypoint handler responds cleanly on /api/health
+    const { default: vercelHandler } = await import('../api/index.mjs');
+    const mockRes = {
+      statusCode: 0,
+      headers: {},
+      body: '',
+      writeHead(code, hdrs) {
+        this.statusCode = code;
+        this.headers = hdrs || {};
+      },
+      end(chunk) {
+        this.body = String(chunk || '');
+      }
+    };
+    await vercelHandler({ url: '/api/health', method: 'GET', headers: { host: 'example.vercel.app' } }, mockRes);
+    assert.equal(mockRes.statusCode, 200);
+    assert.equal(JSON.parse(mockRes.body).ok, true);
   } finally {
     await close();
   }
